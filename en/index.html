@@ -469,6 +469,16 @@
     .feat ul.f-list{grid-template-columns:1fr}
     .eco{grid-template-columns:1fr}
   }
+
+  /* trajetória: data em destaque, empresa e cargo embaixo */
+  .tl li{grid-template-columns:minmax(0,1fr)!important;gap:2px 0;padding-bottom:52px}
+  .tl li::before{top:9px}
+  .tl .when{font-size:22px;font-weight:700;color:var(--ink);letter-spacing:-.02em;padding-top:0;margin-bottom:6px;display:inline-flex;align-items:center;gap:10px}
+  .tl li.now .when::after{content:attr(data-now);font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;background:var(--ink);color:var(--cream);border-radius:99px;padding:4px 10px}
+  .tl h4{font-size:24px}
+  .tl .badge-now{display:none}
+  .tl .role{margin:2px 0 12px}
+  .tl li.old .when{color:var(--soft)}
 </style>
 </head>
 <body>
@@ -617,7 +627,7 @@
   <div class="wrap">
     <h2 class="mix rv"><b>Experience</b><br><span>from billing to AI in revenue.</span></h2>
     <ul class="tl rv">
-      <li class="now"><span class="when">Jan 2023 – present</span><div><h4>Árvore <span class="pill">EdTech B2B</span><span class="badge-now">Current</span></h4><div class="role">Revenue Operations Lead and Partner · Rio de Janeiro</div></div>
+      <li class="now"><span class="when" data-now="Current">Jan 2023 – present</span><div><h4>Árvore <span class="pill">EdTech B2B</span><span class="badge-now">Current</span></h4><div class="role">Revenue Operations Lead and Partner · Rio de Janeiro</div></div>
         <p class="lede">I lead the RevOps function, owning data, processes and technology for marketing, sales and customer success, and a team of business analysts.</p>
         <ul class="b">
           <li>Led the rollout of HubSpot as the unified CRM, replacing Pipedrive, RD Station, Sensedata and Freshdesk, with a full migration in 3 months.</li>
@@ -626,7 +636,7 @@
           <li>Defined how revenue metrics are officially calculated (bookings, retention, churn and ideal customer profile) and ran business diagnoses for leadership.</li>
           <li>Train the team’s analysts in data and in everyday AI use.</li>
         </ul></li>
-      <li class="now"><span class="when">Current</span><div><h4>Healthtech <span class="pill">MVP</span></h4><div class="role">Own project, built with two others</div></div>
+      <li class="now"><span class="when" data-now="Current">2026 – present</span><div><h4>Healthtech <span class="pill">MVP</span></h4><div class="role">Own project, built with two others</div></div>
         <p class="lede">I’m building a health product at MVP stage with two other people. I handle the technical side: architecture, stack, security and how it gets built.</p>
         <ul class="b">
           <li>Next.js, React and Tailwind on Supabase (SSR, RLS on every table, isolated service key checked in CI), deployed on Vercel.</li>
