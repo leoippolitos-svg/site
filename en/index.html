@@ -479,6 +479,11 @@
   .tl .badge-now{display:none}
   .tl .role{margin:2px 0 12px}
   .tl li.old .when{color:var(--soft)}
+
+  .gh-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1.5px solid var(--ink);color:var(--ink);border-radius:99px;padding:9px 15px;font-weight:600;font-size:14.5px;text-decoration:none;transition:background .15s,color .15s}
+  .gh-btn:hover{background:var(--ink);color:var(--cream)}
+  .hdr-r .gh-btn{width:42px;height:42px;padding:0}
+  @media (max-width:760px){ .hdr-r .gh-btn{display:none} }
 </style>
 </head>
 <body>
@@ -496,6 +501,7 @@
     </ul></nav>
     <div class="hdr-r">
       <div class="langsw" role="group" aria-label="Language"><a href="../pt/" hreflang="pt-BR" lang="pt-BR">PT</a><span aria-current="page">EN</span></div>
+      <a class="gh-btn" href="https://github.com/leoippolitos-svg" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5c.7 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .3"/></svg></a>
       <a class="li-btn" href="https://www.linkedin.com/in/leoippolitos/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>LinkedIn</a>
       <button class="menu-btn" aria-expanded="false" aria-controls="mnav">Menu</button>
     </div>
@@ -507,7 +513,7 @@
       <li><a href="#habilidades">Skills</a></li>
       <li><a href="#certificacoes">Certifications</a></li>
       <li><a href="#contato">Contact</a></li>
-    <li><a href="https://www.linkedin.com/in/leoippolitos/" target="_blank" rel="noopener" style="display:flex;align-items:center;gap:8px;color:#0A66C2"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>LinkedIn</a></li></ul></nav>
+    <li><a href="https://www.linkedin.com/in/leoippolitos/" target="_blank" rel="noopener" style="display:flex;align-items:center;gap:8px;color:#0A66C2"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>LinkedIn</a></li><li><a href="https://github.com/leoippolitos-svg" target="_blank" rel="noopener" style="display:flex;align-items:center;gap:8px"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5c.7 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .3"/></svg>GitHub</a></li></ul></nav>
 </header>
 
 <main id="top">
@@ -729,6 +735,7 @@
     <p>Open to RevOps, GTM Engineering and AI operations roles, remote for Brazil, the US and Europe.</p>
     <div class="contacts">
       <a class="li-btn" style="padding:11px 20px 11px 16px;font-size:15px" href="https://www.linkedin.com/in/leoippolitos/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>LinkedIn</a>
+      <a class="gh-btn" style="padding:11px 20px 11px 16px;font-size:15px" href="https://github.com/leoippolitos-svg" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5c.7 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .3"/></svg>GitHub</a>
       <a class="btn-out" href="mailto:leoippolitos@gmail.com">leoippolitos@gmail.com</a>
       <a class="btn-out" href="https://wa.me/5521992226051" target="_blank" rel="noopener">+55 21 99222-6051</a>
     </div>
@@ -739,7 +746,7 @@
 <footer>
   <div class="wrap">
     <span>© 2026 Léo Ippolito · customer and personal data removed</span>
-    <nav><a href="https://www.linkedin.com/in/leoippolitos/" target="_blank" rel="noopener">LinkedIn</a><a href="../assets/Leonardo_Ippolito_CV_EN.pdf" download>Résumé</a><a href="#top">Top ↑</a></nav>
+    <nav><a href="https://www.linkedin.com/in/leoippolitos/" target="_blank" rel="noopener">LinkedIn</a><a href="https://github.com/leoippolitos-svg" target="_blank" rel="noopener">GitHub</a><a href="../assets/Leonardo_Ippolito_CV_EN.pdf" download>Résumé</a><a href="#top">Top ↑</a></nav>
   </div>
 </footer>
 
