@@ -290,6 +290,8 @@
   .m-top h3{font-size:clamp(30px,4vw,42px);font-weight:700;letter-spacing:-.04em;line-height:1.05;padding-right:50px}
   .m-close{position:absolute;top:22px;right:22px;width:44px;height:44px;border-radius:50%;border:1.5px solid var(--ink);background:transparent;font-size:20px;cursor:pointer;color:var(--ink)}
   .m-close:hover{background:var(--ink);color:var(--cream)}
+  .m-more{margin-top:30px;padding-top:26px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;align-items:center;gap:14px 20px}
+  .m-more p{color:var(--soft);font-size:15px;max-width:44ch;margin:0}
   .m-body{padding:6px 48px 48px}
   .pcs{display:grid;grid-template-columns:150px 1fr;gap:10px 28px;padding:20px 0;border-top:1px solid var(--line)}
   .pcs h5{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--soft);padding-top:3px}
@@ -891,6 +893,7 @@
       <h4>Como aprendi</h4>
       <div class="learn"><h6>15 a 20 horas de estudo antes da primeira linha</h6><p>Estudei desenvolvimento guiado por spec, harness engineering (skills, agentes e diretrizes para o agente não falhar em silêncio), práticas de DevOps, segurança de implementação, controle de custo e testes com IA. Também aprendi GitHub, Supabase e Vercel para sustentar o projeto. Depois de várias versões do plano, parei de organizar e comecei pelo que mais importa num agente: contexto.</p></div>
     </div>
+    <div class="m-more"><a class="btn-cta" href="casos/revops-agent/">Ver estudo de caso completo →</a><p>Problema, arquitetura, decisões, resultados, visão de negócio e caminho crítico.</p></div>
   </div>
 </template>
 
@@ -914,6 +917,7 @@
       <h4>O que aprendi construindo</h4>
       <div class="learn"><h6>De quem não era programador a quem constrói um produto inteiro do zero</h6><p>Arquitetura de app com Next.js e Supabase, segurança de banco e de segredos, LGPD aplicada a código, spec-driven development, harness engineering, CI com GitHub Actions, design system e organização de agentes com política de modelos e economia de tokens.</p></div>
     </div>
+    <div class="m-more"><a class="btn-cta" href="casos/healthtech/">Ver estudo de caso completo →</a><p>Problema, arquitetura, decisões, resultados, visão de negócio e caminho crítico.</p></div>
   </div>
 </template>
 

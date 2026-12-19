@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Healthtech app · Case study · Léo Ippolito</title>
+<meta name="description" content="An AI health app built from scratch: the problem, architecture, AI with protected data, an agent-based build method and the business view.">
+<link rel="canonical" href="https://leoippolitos.com/en/cases/healthtech/">
+<link rel="alternate" hreflang="pt-BR" href="../../#trabalhocasos/healthtech/">
+<meta property="og:title" content="Healthtech app · Case study · Léo Ippolito">
+<meta property="og:description" content="An AI health app built from scratch: the problem, architecture, AI with protected data, an agent-based build method and the business view.">
+<meta property="og:url" content="https://leoippolitos.com/en/cases/healthtech/">
+<meta property="og:image" content="https://leoippolitos.com/assets/og-en.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231E2B4A'/%3E%3Ctext x='16' y='21' font-family='Arial' font-weight='700' font-size='13' fill='%23FFF8EE' text-anchor='middle'%3ELI%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--cream:#FFF8EE;--ink:#1E2B4A;--soft:#5E6680;--line:#E9DFD0;--dark-2:#26355A;--card:#fff;
+--butter:#FCF3C9;--butter-tag:#F5E6A6;--sky:#DCEBF7;--sky-tag:#C3DBF0;--peach:#FCE6D4;--peach-tag:#F6CDAE;--mint:#DDF0E3;--mint-tag:#BFE3CA;--lilac:#ECE2F7;--lilac-tag:#DCCBF0;--coral:#F6B48C;--coral-2:#F2A276;
+--sans:"Hanken Grotesk",system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,monospace;color-scheme:light}
+:root[data-theme=dark]{--cream:#141B2E;--ink:#F3EEE6;--soft:#A9B0C6;--line:#2C3754;--card:#1B2440;--dark-2:#22304F;
+--butter:#3A3520;--butter-tag:#5A5130;--sky:#1F3350;--sky-tag:#2D4A70;--peach:#3E2C22;--peach-tag:#5E4030;--mint:#1F3A2C;--mint-tag:#2E5640;--lilac:#2E2742;--lilac-tag:#45395F;color-scheme:dark}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{background:var(--cream);color:var(--ink);font-family:var(--sans);font-weight:500;font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+@media(min-width:720px){.wrap{padding:0 32px}}
+h1,h2,h3{letter-spacing:-.035em;line-height:1.05}
+.mix b{font-weight:700}.mix span{font-weight:400}
+.soft{color:var(--soft)}
+.pill{display:inline-block;font-size:13px;font-weight:600;padding:5px 12px;border-radius:99px;color:#1E2B4A;background:var(--peach-tag)}
+header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--cream) 88%,transparent);backdrop-filter:blur(12px)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:72px;gap:16px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-size:16px;white-space:nowrap}
+.logo .mark{width:34px;height:34px;border-radius:10px;background:#1E2B4A;color:#FFF8EE;display:grid;place-items:center;font-weight:800;font-size:14px;letter-spacing:-.04em}
+.logo b{font-weight:700}.logo span{font-weight:400;color:var(--soft)}
+nav ul{display:none;gap:26px;list-style:none;font-size:15px}
+nav a{text-decoration:none}nav a:hover{text-decoration:underline;text-underline-offset:4px}
+@media(min-width:960px){nav ul{display:flex}}
+.btn-out{display:inline-flex;align-items:center;min-height:44px;border:1.5px solid var(--ink);border-radius:99px;padding:0 18px;font-size:15px;font-weight:600;text-decoration:none;white-space:nowrap}
+.btn-out:hover{background:var(--ink);color:var(--cream)}
+.btn-cta{display:inline-flex;align-items:center;gap:10px;min-height:48px;background:var(--coral);color:#1E2B4A;border-radius:99px;padding:0 26px;font-weight:600;font-size:16px;text-decoration:none;box-shadow:0 8px 24px rgba(242,162,118,.35)}
+.btn-cta:hover{background:var(--coral-2)}
+.hact{display:flex;align-items:center;gap:10px}
+.langsw{display:inline-flex;border:1.5px solid var(--ink);border-radius:99px;padding:3px;gap:2px}
+.langsw a,.langsw span{font:600 13px var(--sans);padding:5px 11px;border-radius:99px;text-decoration:none;color:var(--ink);letter-spacing:.02em}
+.langsw span{background:var(--ink);color:var(--cream)}
+.langsw a:hover{background:var(--line)}
+.back{gap:6px}
+@media(max-width:600px){.back .lbl{display:none}.logo span:not(.mark){display:none}}
+.hero{padding:56px 0 32px}
+.where{font-size:15px;color:var(--soft);margin-bottom:14px}
+.hero h1{font-size:clamp(40px,6.2vw,72px);margin-bottom:24px;max-width:960px}
+.hero .lead{font-size:clamp(18px,2vw,20px);color:var(--soft);max-width:720px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:18px;margin-top:34px;max-width:860px}
+.facts small{display:block;font-size:13px;color:var(--soft)}
+.facts b{font-size:15.5px;font-weight:600;line-height:1.35;display:block}
+section{padding:56px 0}
+@media(min-width:720px){section{padding:72px 0}}
+h2.mix{font-size:clamp(34px,4.8vw,54px);margin-bottom:14px;max-width:900px}
+.sub{color:var(--soft);font-size:18px;max-width:700px;margin-bottom:36px}
+.feature{border-radius:24px;overflow:hidden;background:#1E2B4A;color:#FFF8EE;display:grid}
+@media(min-width:880px){.feature{grid-template-columns:2fr 3fr}}
+.feature .side{background:#26355A;padding:36px 32px;display:flex;flex-direction:column;justify-content:flex-end;gap:14px}
+.feature .big{font-size:clamp(64px,9vw,104px);font-weight:700;letter-spacing:-.05em;line-height:.95}
+.feature .side p{color:#C9D1E4;font-size:15.5px;max-width:30ch}
+.feature .side .chips{display:flex;flex-wrap:wrap;gap:8px}
+.feature .side .chips span{font-size:12.5px;font-weight:600;border-radius:99px;padding:5px 11px;background:rgba(255,255,255,.1);color:#E8ECF5}
+.feature .main{padding:36px 32px}
+.feature .main .meta{font-size:14px;color:#AEB7CC;margin:14px 0 6px}
+.feature h3{font-size:clamp(24px,2.8vw,32px);font-weight:600;margin-bottom:18px}
+.feature ul{list-style:none;display:grid;gap:12px}
+.feature li{padding-left:20px;position:relative;color:#DDE3EF;font-size:16px}
+.feature li::before{content:"";position:absolute;left:0;top:.55em;width:8px;height:8px;border-radius:2px;background:var(--coral)}
+.feature li b{color:#fff}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.tile{border-radius:22px;padding:26px 24px;min-height:200px;display:flex;flex-direction:column}
+.tile .n{font-size:clamp(40px,5vw,56px);font-weight:700;letter-spacing:-.045em;line-height:1}
+.tile .l{font-weight:600;font-size:16px;margin-top:12px;line-height:1.3}
+.tile .s{font-size:14px;color:var(--soft);margin-top:8px}
+.t-butter{background:var(--butter)}.t-peach{background:var(--peach)}.t-sky{background:var(--sky)}.t-mint{background:var(--mint)}.t-lilac{background:var(--lilac)}
+.note{font-size:13.5px;color:var(--soft);margin-top:18px;max-width:80ch}
+.rows{border-top:1px solid var(--line)}
+.row{display:grid;gap:8px;padding:26px 0;border-bottom:1px solid var(--line)}
+@media(min-width:760px){.row{grid-template-columns:220px 1fr;gap:32px}}
+.row .k{font-size:12.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--soft);padding-top:3px}
+.row p+p{margin-top:10px}
+.row ul{list-style:none;display:grid;gap:8px}
+.row li{padding-left:18px;position:relative}
+.row li::before{content:"";position:absolute;left:0;top:.6em;width:7px;height:7px;border-radius:2px;background:var(--coral)}
+.row strong{font-weight:700}
+.board{border-radius:24px;background:#1E2B4A;padding:28px 20px 0;overflow:hidden}
+@media(min-width:720px){.board{padding:40px 48px 0}}
+.board .cap{color:#C9D1E4;font-size:14.5px;margin-bottom:22px;max-width:70ch}
+.board .cap b{color:#fff}
+.win{max-width:880px;margin:0 auto;background:#fff;border-radius:14px 14px 0 0;box-shadow:0 -10px 60px rgba(0,0,0,.35);overflow:hidden;font-size:13px;color:#2A3348}
+.win .bar{height:34px;background:#F3F1EC;display:flex;align-items:center;gap:6px;padding:0 14px;border-bottom:1px solid #E6E2DA}
+.win .bar i{width:10px;height:10px;border-radius:50%;background:#DCD6CB}
+.win .bar span{margin-left:12px;font-family:var(--mono);font-size:11px;color:#8B8578;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.win .in{padding:20px}
+.arch svg{display:block;width:100%;height:auto}
+.arch .bl{font-family:"JetBrains Mono",monospace;font-size:10.5px;fill:#8B8578}
+.arch .bx{fill:#F7F8FB;stroke:#E7EAF2}
+.arch .bc{fill:#FCE6D4;stroke:#F2A276}
+.arch .bd{fill:#1E2B4A}
+.arch .t1{fill:#1E2B4A;font-size:13px;font-weight:700;font-family:"Hanken Grotesk",sans-serif}
+.arch .t2{fill:#5E6680;font-size:11px;font-family:"Hanken Grotesk",sans-serif}
+.arch .w1{fill:#fff;font-size:13px;font-weight:700;font-family:"Hanken Grotesk",sans-serif}
+.arch .w2{fill:#C9D1E4;font-size:11px;font-family:"Hanken Grotesk",sans-serif}
+.arch .ln{stroke:#B9BFCF;stroke-width:1.4;fill:none}
+.arch .lc{stroke:#F2A276;stroke-width:1.8;fill:none;stroke-dasharray:5 4}
+.arch .ah{fill:#B9BFCF}.arch .ac{fill:#F2A276}
+.legend{display:flex;flex-wrap:wrap;gap:18px;font-size:12.5px;color:#5E6680;justify-content:center;padding:12px 0 4px}
+.legend i{display:inline-block;width:22px;border-top:2px solid #B9BFCF;vertical-align:middle;margin-right:6px}
+.legend i.c{border-top:2px dashed #F2A276}
+.chat{display:flex;flex-direction:column;gap:12px;max-width:600px;margin:0 auto}
+.chat .q{align-self:flex-end;background:#1E2B4A;color:#fff;padding:10px 14px;border-radius:16px 16px 4px;font-size:13.5px}
+.chat .a{align-self:flex-start;background:#F4F6FA;border:1px solid #E4E8F1;padding:12px 14px;border-radius:16px 16px 16px 4px;font-size:13.5px;max-width:94%}
+.chat table{border-collapse:collapse;margin:8px 0 6px;font-size:12.5px}
+.chat td{padding:3px 16px 3px 0}.chat td:last-child{text-align:right;font-family:var(--mono)}
+.mono{font-family:var(--mono);font-size:10.5px;color:#7D86A0}
+.ro{display:inline-block;margin-left:6px;background:#E3F2E8;color:#2E7A4A;border-radius:99px;padding:1px 8px;font-size:10.5px;font-family:var(--sans);font-weight:600}
+.trace{display:grid;gap:0;margin-top:14px;border-top:1px dashed #E4E8F1;padding-top:10px}
+.trace div{display:grid;grid-template-columns:92px 1fr;gap:10px;padding:4px 0;font-size:12px}
+.trace span:first-child{font-family:var(--mono);font-size:10.5px;color:#8A90A6;text-transform:uppercase}
+.st{display:inline-block;padding:2px 8px;border-radius:99px;font-size:11px;font-weight:600;background:#E3F2E8;color:#2E7A4A}
+.st.w{background:#FCE0D2;color:#B4502A}
+.cards{display:grid;gap:16px}
+@media(min-width:720px){.cards{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:1040px){.cards.c3{grid-template-columns:repeat(3,1fr)}}
+.dcard{border-radius:22px;padding:24px;display:flex;flex-direction:column;gap:10px}
+.dcard h3{font-size:21px;font-weight:700;letter-spacing:-.025em;line-height:1.2}
+.dcard p{font-size:15.5px}
+.dcard .no{font-size:14px;color:var(--soft);border-top:1px solid rgba(30,43,74,.12);padding-top:10px;margin-top:auto}
+.dcard .no b{color:var(--ink);font-weight:600}
+.dcard .pill{align-self:flex-start}
+.t-butter .pill{background:var(--butter-tag)}.t-sky .pill{background:var(--sky-tag)}.t-mint .pill{background:var(--mint-tag)}.t-lilac .pill{background:var(--lilac-tag)}
+:root[data-theme=dark] .pill{color:#F3EEE6}
+.two{display:grid;gap:16px}
+@media(min-width:880px){.two{grid-template-columns:1fr 1fr}}
+.box{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:26px 24px}
+.box h3{font-size:21px;font-weight:700;margin-bottom:14px;letter-spacing:-.025em}
+.box ul{list-style:none;display:grid;gap:10px}
+.box li{padding-left:18px;position:relative;font-size:15.5px}
+.box li::before{content:"";position:absolute;left:0;top:.6em;width:7px;height:7px;border-radius:2px;background:var(--coral)}
+.steps{display:grid;gap:14px}
+@media(min-width:760px){.steps{grid-template-columns:repeat(3,1fr)}}
+.step .dep{display:block;margin-top:10px;font-size:13.5px;color:var(--ink);font-weight:600}
+.step .dep::before{content:"→ ";color:var(--coral-2)}
+.step{border-top:2px solid var(--ink);padding-top:16px}
+.step .k{font-family:var(--mono);font-size:12px;color:var(--soft)}
+.step h3{font-size:20px;font-weight:700;margin:6px 0 8px;letter-spacing:-.02em}
+.step p{font-size:15px;color:var(--soft)}
+.res{display:grid;gap:0;border-top:1px solid var(--line)}
+.res div{display:grid;grid-template-columns:1fr auto;gap:6px 20px;padding:16px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.res b{font-weight:700;font-size:16.5px}
+.res span{color:var(--soft);font-size:15px;grid-column:1}
+.res em{font-style:normal;font-family:var(--mono);font-size:15px;grid-column:2;grid-row:1/span 2;align-self:center;text-align:right;white-space:nowrap}
+.limit{background:var(--peach);border-radius:22px;padding:24px 26px;margin-top:24px;max-width:900px}
+.limit b{display:block;font-size:13px;letter-spacing:.06em;text-transform:uppercase;margin-bottom:6px}
+.end{background:#1E2B4A;color:#FFF8EE;border-radius:28px;padding:44px 32px;margin:24px 0 0}
+.end h2{font-size:clamp(30px,4.4vw,48px);margin-bottom:14px}
+.end p{color:#C9D1E4;max-width:62ch;margin-bottom:24px}
+.end .btn-out{border-color:#FFF8EE;color:#FFF8EE;margin-left:6px}
+.end .acts{display:flex;flex-wrap:wrap;gap:10px}
+footer{padding:36px 0 56px;color:var(--soft);font-size:14px}
+.theme{border:1.5px solid var(--ink);background:none;color:var(--ink);border-radius:99px;min-height:40px;padding:0 14px;font:600 14px var(--sans);cursor:pointer}
+@media(max-width:600px){.win .in{padding:14px}.res em{font-size:13.5px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <a class="logo" href="../../"><span class="mark">LI</span><b>Léo</b><span>Ippolito</span></a>
+  <div class="hact"><a class="btn-out back" href="../../#trabalho">←<span class="lbl"> Portfolio</span></a><div class="langsw" role="group" aria-label="Language"><a href="../../../pt/casos/healthtech/" hreflang="pt-BR" lang="pt-BR">PT</a><span aria-current="page">EN</span></div></div>
+</div></header>
+<main id="top">
+<section class="hero"><div class="wrap">
+  <p class="where">Case study 2 of 2 · Healthtech in MVP, with two partners · since March 2026</p>
+  <h1 class="mix"><b>An AI health app,</b> <span>from scratch, by a technical partner who learned by building.</span></h1>
+  <p class="lead">My partners brought a real pain from healthcare operations. I own everything technical: architecture, database, security, product, design and the AI inside the app. The MVP is in its final stretch and hasn't launched yet.</p>
+  <div class="facts">
+    <div><small>My role</small><b>Technical partner, 10 to 20 hours a week</b></div>
+    <div><small>Scale</small><b>1,000+ pull requests and ~4,100 commits in nine months</b></div>
+    <div><small>Stack</small><b>Next.js, Supabase, Vercel, Claude and Whisper</b></div>
+  </div>
+</div></section>
+
+<section style="padding-top:8px"><div class="wrap">
+  <div class="feature">
+    <div class="side">
+      <div class="big">100%</div>
+      <p>built with AI, learning engineering fundamentals along the way.</p>
+      <div class="chips"><span>1,000+ PRs</span><span>~4,100 commits</span><span>536 test files</span><span>188 migrations</span></div>
+    </div>
+    <div class="main">
+      <span class="pill">In 30 seconds</span>
+      <p class="meta">Problem, solution, model and stage</p>
+      <h3>Families and health professionals in one place, with AI handling the paperwork.</h3>
+      <ul>
+        <li><b>Problem:</b> families of neurodivergent children coordinate several health professionals with no shared place, and professionals lose time on records and paperwork.</li>
+        <li><b>Solution:</b> a mobile-first app connecting families and professionals. AI turns session audio and notes into clinical progress notes.</li>
+        <li><b>Model:</b> a fee per session held and recorded on the platform.</li>
+        <li><b>Stage:</b> working MVP, tested with professionals, with very positive feedback. No production users yet.</li>
+      </ul>
+    </div>
+  </div>
+</div></section>
+
+<section id="problema"><div class="wrap">
+  <h2 class="mix"><b>A child's care</b> <span>is scattered among people who don't talk to each other.</span></h2>
+  <div class="rows">
+    <div class="row"><span class="k">The problem</span><div><ul><li>Families have to find, book and coordinate several professionals in private care, through health insurance or out of pocket.</li><li>Professionals see one session after another and still have to record it, write the progress note, issue the insurance form and bill.</li><li>The patient's history lives in different places, and one professional can't see what another recorded.</li></ul></div></div>
+    <div class="row"><span class="k">What the product delivers</span><div><ul><li><strong>Family:</strong> everything in one place, with low cognitive load.</li><li><strong>Professional:</strong> critical actions in three taps or fewer, with AI writing for them.</li><li><strong>Business:</strong> revenue tied to the recorded session, which aligns the product's incentive with clinical records.</li></ul></div></div>
+    <div class="row"><span class="k">The result I want</span><div><ul><li>Professionals using AI-assisted records in every session, without going back to paper.</li><li>Retention of professionals and families after the first month.</li><li>AI cost per session well below the fee charged, measured call by call.</li><li>Zero incidents involving patient data.</li></ul></div></div>
+    <div class="row"><span class="k">My part</span><div><p>Turning a pain raised by people who live the operation into a simple app that works, with the security health data demands from the very first table.</p></div></div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <h2 class="mix"><b>The session becomes a record</b> <span>without the professional typing.</span></h2>
+  <p class="sub">The session record screen, with fictitious data. The AI only receives the text after it has been anonymized.</p>
+  <div class="board">
+    <div class="win"><div class="bar"><i></i><i></i><i></i><span>Session record · Patient A · 2 pm</span></div><div class="in">
+      <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px"><span class="st">AI on for this patient</span><span class="st">anonymized text</span><span class="st w">recording: 4 of 5 min</span></div>
+      <div style="display:grid;gap:10px">
+        <div style="border:1px solid #E7EAF2;border-radius:10px;padding:12px 14px"><span class="mono">SESSION AUDIO</span><div style="display:flex;align-items:center;gap:10px;margin-top:6px"><span style="width:10px;height:10px;border-radius:50%;background:#E2704A;flex:none"></span><span style="flex:1;height:16px;border-radius:4px;background:repeating-linear-gradient(90deg,#B9BFCF 0 2px,transparent 2px 5px)"></span><span class="mono">03:52</span></div></div>
+        <div style="border:1px solid #E7EAF2;border-radius:10px;padding:12px 14px;background:#F7F8FB"><span class="mono">AI-GENERATED PROGRESS NOTE · REVIEW BEFORE SAVING</span><p style="margin-top:6px;font-size:13px;line-height:1.5">[PATIENT] sustained joint attention longer than in the previous session and completed two of the three proposed activities. Showed discomfort with noise at the start. Suggestion: keep the visual routine and resume the third activity next session.</p></div>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end"><span class="st w">Editable for 7 days</span><span style="background:#1E2B4A;color:#fff;border-radius:99px;padding:6px 14px;font-size:12px;font-weight:600">Save to record</span></div>
+      </div>
+    </div></div>
+  </div>
+</div></section>
+
+<section id="arquitetura"><div class="wrap">
+  <h2 class="mix"><b>Clinical data protected</b> <span>at every layer.</span></h2>
+  <p class="sub">Front end and back end live in the same project. Database and files sit in Supabase, with row-level access rules. The AI is only called from the server, after the text is anonymized.</p>
+  <div class="board">
+    <p class="cap"><b>App architecture.</b> The coral line is the AI path: always through the server, via a single gate that blocks the call if anything fails.</p>
+    <div class="win arch"><div class="bar"><i></i><i></i><i></i><span>healthtech · architecture</span></div><div class="in">
+      <svg viewBox="0 0 840 450" role="img" aria-label="Three user profiles use the app; the server protects the Supabase database; AI calls pass through a single gate before reaching Anthropic and OpenAI">
+        <defs>
+          <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="ah" d="M0,0L10,5L0,10z"/></marker>
+          <marker id="c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="ac" d="M0,0L10,5L0,10z"/></marker>
+        </defs>
+        <text class="bl" x="0" y="12">01 · USERS</text>
+        <rect class="bx" x="0" y="22" width="270" height="48" rx="10"/><text class="t1" x="14" y="43">Guardian</text><text class="t2" x="14" y="60">parents and caregivers</text>
+        <rect class="bx" x="285" y="22" width="270" height="48" rx="10"/><text class="t1" x="299" y="43">Patient aged 16 or over</text><text class="t2" x="299" y="60">minors join through a guardian</text>
+        <rect class="bx" x="570" y="22" width="270" height="48" rx="10"/><text class="t1" x="584" y="43">Health professional</text><text class="t2" x="584" y="60">approved before appearing in search</text>
+        <path class="ln" d="M135 70V108M420 70V108M705 70V108" marker-end="url(#a)"/>
+        <text class="bl" x="0" y="104">02 · APPLICATION</text>
+        <rect class="bd" x="0" y="112" width="840" height="52" rx="10"/><text class="w1" x="14" y="134">Next.js on Vercel, split by domain: scheduling, sessions, records, patients, billing</text><text class="w2" x="14" y="152">explicit list of public routes · every input validated · per-person usage limits · captcha at sign-up</text>
+        <path class="ln" d="M205 164V198" marker-end="url(#a)"/>
+        <path class="lc" d="M625 164V198" marker-end="url(#c)"/>
+        <text class="bl" x="0" y="194">03 · DATA</text><text class="bl" x="430" y="194">03 · AI</text>
+        <rect class="bx" x="0" y="202" width="410" height="66" rx="10"/><text class="t1" x="14" y="225">Supabase: Postgres, Storage and Vault</text><text class="t2" x="14" y="243">row-level access on every table</text><text class="t2" x="14" y="259">private files · staging separate from production</text>
+        <rect class="bc" x="430" y="202" width="410" height="66" rx="10"/><text class="t1" x="444" y="225">Single AI gate</text><text class="t2" x="444" y="243">anonymizes · respects whoever turned AI off</text><text class="t2" x="444" y="259">logs cost and prompt version, never the text</text>
+        <path class="lc" d="M535 268V302M735 268V302" marker-end="url(#c)"/>
+        <text class="bl" x="0" y="298">04 · SERVICES</text>
+        <rect class="bx" x="0" y="306" width="195" height="52" rx="10"/><text class="t1" x="14" y="328">Health insurance</text><text class="t2" x="14" y="346">PDF form in the MVP</text>
+        <rect class="bx" x="215" y="306" width="195" height="52" rx="10"/><text class="t1" x="229" y="328">Google Calendar</text><text class="t2" x="229" y="346">sync</text>
+        <rect class="bx" x="430" y="306" width="195" height="52" rx="10"/><text class="t1" x="444" y="328">Claude Haiku</text><text class="t2" x="444" y="346">anonymized clinical text</text>
+        <rect class="bx" x="645" y="306" width="195" height="52" rx="10"/><text class="t1" x="659" y="328">Whisper</text><text class="t2" x="659" y="346">audio, up to 5 min</text>
+        <text class="bl" x="0" y="392">05 · OPERATIONS</text>
+        <rect class="bx" x="0" y="400" width="840" height="40" rx="10"/><text class="t2" x="14" y="425">CI with tests and E2E · database audit · dynamic security scan · AI invoice reconciliation · Sentry</text>
+      </svg>
+      <div class="legend"><span><i></i>application flow</span><span><i class="c"></i>AI path</span></div>
+    </div></div>
+  </div>
+</div></section>
+
+<section id="ia"><div class="wrap">
+  <h2 class="mix"><b>The AI writes for the professional,</b> <span>and the patient is never identified.</span></h2>
+  <div class="two" style="margin-top:28px">
+    <div class="box"><h3>What the AI does</h3><ul>
+      <li>Transcribes the session audio.</li>
+      <li>Generates the clinical progress note and the session summary.</li>
+      <li>Builds an integrated summary of what several professionals recorded.</li>
+      <li>Reads reports and documents sent by the family.</li>
+    </ul></div>
+    <div class="box"><h3>How it is controlled</h3><ul>
+      <li>A single gate checks whether AI is on for the patient. The family can turn it off.</li>
+      <li>Names, documents and contacts are removed before the model. The patient becomes a placeholder, and each professional becomes "Professional N".</li>
+      <li>Guardrails against attempts to manipulate the AI and per-person usage limits.</li>
+      <li>One model per step, cost logged on every call, a monthly cap with alerts and reconciliation of the vendor's invoice.</li>
+    </ul></div>
+  </div>
+  <div class="limit"><b>Known limit</b>Voice can't be anonymized before transcription. That's why audio only leaves through two named points in the code, the transcribed text is anonymized before being stored and the vendor's retention policy is documented.</div>
+</div></section>
+
+<section id="decisoes"><div class="wrap">
+  <h2 class="mix"><b>Nine decisions</b> <span>that define the product.</span></h2>
+  <p class="sub">There are 22 decisions recorded in the repository, each with context, the alternative ruled out and the consequence. These are the ones that weigh most.</p>
+  <div class="cards c3">
+    <div class="dcard t-peach"><span class="pill">AI and privacy law</span><h3>The AI never receives a name or identifier</h3><p>Free-text health data requires strong, measured pseudonymization. If anonymization fails, the call doesn't happen.</p><p class="no"><b>Ruled out:</b> sending raw text and relying on the vendor's contract.</p></div>
+    <div class="dcard t-mint"><span class="pill">Cost</span><h3>A small model, with a token cap</h3><p>Summaries and progress notes don't need a large model, and AI cost has to fit within the session fee.</p><p class="no"><b>Ruled out:</b> a large model by default.</p></div>
+    <div class="dcard t-sky"><span class="pill">Clinical data</span><h3>Records editable for 7 days, immutable after</h3><p>Protects the professional and the history. After the deadline, not even the master key can change them.</p><p class="no"><b>Ruled out:</b> a versioning scheme I had designed that was never implemented. I diagnosed it and changed the rule.</p></div>
+    <div class="dcard t-butter"><span class="pill">Product</span><h3>Insurance via PDF in the MVP, integration later</h3><p>Validate with users before taking on per-insurer certification and digital certificates.</p><p class="no"><b>Ruled out:</b> full insurance (TISS) integration in the MVP.</p></div>
+    <div class="dcard t-lilac"><span class="pill">Architecture</span><h3>Code by domain, not by layers</h3><p>When AI writes code, it tends to create abstractions "for the future". Domains protect the code with half the complexity.</p><p class="no"><b>Ruled out:</b> full Clean Architecture.</p></div>
+    <div class="dcard t-peach"><span class="pill">Design</span><h3>Design is the source of truth</h3><p>A screen is only built after it is approved in paper.design, which the agent reads via MCP with exact values.</p><p class="no"><b>Ruled out:</b> letting the agent infer the visuals.</p></div>
+    <div class="dcard t-sky"><span class="pill">Method</span><h3>No code without an approved spec</h3><p>With AI, writing code became cheap and heading in the wrong direction became expensive. The spec locks scope first, and CI blocks PRs without one.</p><p class="no"><b>Ruled out:</b> asking the agent for the feature directly and fixing it later.</p></div>
+    <div class="dcard t-mint"><span class="pill">Process</span><h3>A process rule only exists with a check</h3><p>An agent can ignore an instruction in the prompt. So every convention has a test, hook or required check that enforces it.</p><p class="no"><b>Ruled out:</b> relying only on documentation and the agent's goodwill.</p></div>
+    <div class="dcard t-butter"><span class="pill">AI</span><h3>The right model for each task</h3><p>A strong model to plan and review, a fast model for mechanical tasks and Haiku inside the product. Cost follows the value of each step.</p><p class="no"><b>Ruled out:</b> the same model for everything.</p></div>
+  </div>
+</div></section>
+
+<section id="como"><div class="wrap">
+  <h2 class="mix"><b>Coding with AI,</b> <span>with method and with brakes.</span></h2>
+  <p class="sub">AI writes most of the code. Quality comes from the process around it: nothing goes in without a spec, and every rule has an automated check that enforces it.</p>
+  <div class="tiles">
+    <div class="tile t-sky"><span class="n">1,019</span><span class="l">pull requests opened</span><span class="s">986 merged, all through the same pipeline of checks</span></div>
+    <div class="tile t-butter"><span class="n">58</span><span class="l">features with a spec</span><span class="s">PRD, spec and tasks approved before code</span></div>
+    <div class="tile t-mint"><span class="n">49</span><span class="l">engineering conventions</span><span class="s">each with the check that guarantees it</span></div>
+    <div class="tile t-peach"><span class="n">22</span><span class="l">architecture decisions</span><span class="s">recorded with context and the alternative ruled out</span></div>
+  </div>
+  <div class="rows" style="margin-top:36px">
+    <div class="row"><span class="k">Spec-driven development</span><div><p>Every feature follows the same flow: research, PRD, spec, tasks, implementation and validation. A CI check blocks any PR that doesn't point to an approved spec, and business rules are written per domain for the agent to consult before making changes.</p></div></div>
+    <div class="row"><span class="k">Guides and sensors</span><div><p>Guides tell the agent what to do: rules that apply in every session, 16 skills for recurring tasks and the recorded decisions. Sensors stop what went wrong: tests, fast checks and hooks. A guide without a sensor is just a suggestion.</p></div></div>
+    <div class="row"><span class="k">Brakes before acting</span><div><ul><li>Hooks block direct pushes to main, merges without the PR checklist and destructive SQL without my approval.</li><li>The same rule set applies to Claude Code, Cursor and other agents, and a check ensures the copies don't drift.</li><li>Design comes in through paper.design, and a test compares the built screen with the approved design.</li></ul></div></div>
+    <div class="row"><span class="k">Security in CI</span><div><p>Secret scanning, lint, type checks, build, unit, authorization and E2E tests, database permission audits and dynamic security scanning. Everything runs in a test environment, without touching real data.</p></div></div>
+  </div>
+</div></section>
+
+<section id="agentes"><div class="wrap">
+  <h2 class="mix"><b>A team of AI agents</b> <span>with a role, an owner and limits.</span></h2>
+  <p class="sub">We are three partners, and I'm the only technical one. To scale marketing and go-to-market, I created agents with a role in the company, hired like people: the partners write the job description first, and only then does the agent exist.</p>
+  <div class="two">
+    <div class="dcard t-lilac"><span class="pill">Head of marketing</span><h3>Positioning, content and review of everything that goes out</h3><p>Handles brand, social, search, website, email, pitch, press and partnerships, and reviews every piece before it goes out. Approval belongs to the partner responsible for content and brand voice.</p><p class="no"><b>Never does on its own:</b> publish, schedule, spend, send messages or use any patient data.</p></div>
+    <div class="dcard t-mint"><span class="pill">GTM Engineer</span><h3>Professional database, prospecting and funnel</h3><p>Builds and scores the database of professionals from public sources, such as professional boards and maps. Runs sequences, funnel, referrals and activation, and delivers the Monday summary and the monthly business review.</p><p class="no"><b>Never does on its own:</b> send messages, re-contact anyone who opted out, use a forbidden source or store contacts in the repository.</p></div>
+  </div>
+  <div class="rows" style="margin-top:28px">
+    <div class="row"><span class="k">Governance</span><div><ul><li>Each agent has a role, an owner, an approver and a list of what it never does, written by the partners.</li><li>A hook stops an agent from writing outside its own area's folder.</li><li>Agents are calibrated against an answer key, to measure whether they agree with the approver.</li><li>All usage is logged, and a monthly summary shows who was called and for what.</li></ul></div></div>
+    <div class="row"><span class="k">How they work together</span><p>Both can be called into a joint session. The head of marketing sets the message, the GTM Engineer measures the funnel, and positioning and pricing decisions stay with the three partners.</p></div>
+  </div>
+</div></section>
+
+<section id="negocio"><div class="wrap">
+  <h2 class="mix"><b>Business view:</b> <span>revenue tied to recorded care.</span></h2>
+  <div class="cards c3" style="margin-top:28px">
+    <div class="dcard t-butter"><span class="pill">Model</span><h3>A fee per session held</h3><p>The company earns when the session happens and is recorded. The product's incentive is aligned with the professional's and the family's.</p></div>
+    <div class="dcard t-mint"><span class="pill">Unit economics</span><h3>AI that fits within the fee</h3><p>Small model, token cap, cost logged per call and a monthly cap. Margin per session is measured, not estimated.</p></div>
+    <div class="dcard t-sky"><span class="pill">Go-to-market</span><h3>Come in through the professional</h3><p>Professionals bring the families. The database comes from public sources, and prospecting is run by the marketing and GTM agents, with the partners approving.</p></div>
+  </div>
+  <div class="rows" style="margin-top:28px">
+    <div class="row"><span class="k">Why it can work</span><p>The pain is daily and concrete: professionals' time lost to paperwork and families coordinating several providers on their own. AI solves the most tedious part of clinical work, and the record builds the history that keeps both sides on the platform.</p></div>
+    <div class="row"><span class="k">Risks I track</span><div><ul><li><strong>Adoption:</strong> professionals need to feel time saved in the very first week.</li><li><strong>Regulation and privacy:</strong> children's health data requires security that is proven, not promised.</li><li><strong>Health insurance:</strong> direct integration with insurers is slower and more expensive. That's why it comes after the MVP.</li></ul></div></div>
+  </div>
+</div></section>
+
+<section id="caminho"><div class="wrap">
+  <h2 class="mix"><b>Critical path:</b> <span>security before AI, AI before launch.</span></h2>
+  <p class="sub">With health data, order matters. Clinical AI only came in once the session flow and anonymization existed, and launch depends on the audits.</p>
+  <div class="steps">
+    <div class="step"><span class="k">01 · mar</span><h3>Prove it could be done</h3><p>A clickable mockup built with Claude Code to test the idea with my partners before writing the product.</p><span class="dep">Unlocked: the partners' yes before investing months of building.</span></div>
+    <div class="step"><span class="k">02 · mar–apr</span><h3>Fundamentals</h3><p>Coding with AI and what sits underneath: web, database, authentication, security and privacy law.</p><span class="dep">Unlocked: coding with AI without creating technical debt or security flaws.</span></div>
+    <div class="step"><span class="k">03 · apr–sep</span><h3>Product by PRD</h3><p>Sign-up, search, scheduling, sessions, records, notifications and chat, each with an approved PRD and spec.</p><span class="dep">Unlocked: the session and records flow, the base for everything the AI does.</span></div>
+    <div class="step"><span class="k">04 · sep–nov</span><h3>Clinical AI</h3><p>Transcription, progress notes, summaries and documents, with privacy by design and cost per call.</p><span class="dep">Unlocked: the product's differentiator, with privacy built in.</span></div>
+    <div class="step"><span class="k">05 · oct–dec</span><h3>Hardening</h3><p>Threat modeling, permission audits, 2FA, captcha and dynamic scanning.</p><span class="dep">Unlocked: the condition for opening the app to real patient data.</span></div>
+    <div class="step"><span class="k">06 · next</span><h3>Launch and measure</h3><p>Open to an initial group of professionals and measure usage, retention and AI cost per session.</p><span class="dep">Goal: prove usage, retention and cost per session before scaling.</span></div>
+  </div>
+  <div class="end">
+    <h2 class="mix"><b>The pattern</b> <span>is already reused in other projects.</span></h2>
+    <p>The way of building here (an agent-ready repository, security in CI and design that becomes code) is the same one I brought to RevOps. The product repository is private, and its name is left out on purpose.</p>
+    <div class="acts"><a class="btn-cta" href="../../#trabalho">See the portfolio →</a><a class="btn-out" href="https://github.com/leoippolitos-svg">GitHub</a></div>
+  </div>
+</div></section>
+</main>
+<footer><div class="wrap">Léo Ippolito · December 2026 · Build figures taken from the repository.</div></footer>
+</body>
+</html>

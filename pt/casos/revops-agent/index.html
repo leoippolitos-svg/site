@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RevOps Agent · Estudo de caso · Léo Ippolito</title>
+<meta name="description" content="Como montei com Claude Code um RevOps mais eficiente: dados governados, contexto escrito, um agente que só lê e automações auditáveis.">
+<link rel="canonical" href="../../#trabalhocasos/revops-agent/">
+<link rel="alternate" hreflang="en" href="https://leoippolitos.com/en/cases/revops-agent/">
+<meta property="og:title" content="RevOps Agent · Estudo de caso · Léo Ippolito">
+<meta property="og:description" content="Como montei com Claude Code um RevOps mais eficiente: dados governados, contexto escrito, um agente que só lê e automações auditáveis.">
+<meta property="og:url" content="../../#trabalhocasos/revops-agent/">
+<meta property="og:image" content="https://leoippolitos.com/assets/og-pt.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231E2B4A'/%3E%3Ctext x='16' y='21' font-family='Arial' font-weight='700' font-size='13' fill='%23FFF8EE' text-anchor='middle'%3ELI%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--cream:#FFF8EE;--ink:#1E2B4A;--soft:#5E6680;--line:#E9DFD0;--dark-2:#26355A;--card:#fff;
+--butter:#FCF3C9;--butter-tag:#F5E6A6;--sky:#DCEBF7;--sky-tag:#C3DBF0;--peach:#FCE6D4;--peach-tag:#F6CDAE;--mint:#DDF0E3;--mint-tag:#BFE3CA;--lilac:#ECE2F7;--lilac-tag:#DCCBF0;--coral:#F6B48C;--coral-2:#F2A276;
+--sans:"Hanken Grotesk",system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,monospace;color-scheme:light}
+:root[data-theme=dark]{--cream:#141B2E;--ink:#F3EEE6;--soft:#A9B0C6;--line:#2C3754;--card:#1B2440;--dark-2:#22304F;
+--butter:#3A3520;--butter-tag:#5A5130;--sky:#1F3350;--sky-tag:#2D4A70;--peach:#3E2C22;--peach-tag:#5E4030;--mint:#1F3A2C;--mint-tag:#2E5640;--lilac:#2E2742;--lilac-tag:#45395F;color-scheme:dark}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{background:var(--cream);color:var(--ink);font-family:var(--sans);font-weight:500;font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+@media(min-width:720px){.wrap{padding:0 32px}}
+h1,h2,h3{letter-spacing:-.035em;line-height:1.05}
+.mix b{font-weight:700}.mix span{font-weight:400}
+.soft{color:var(--soft)}
+.pill{display:inline-block;font-size:13px;font-weight:600;padding:5px 12px;border-radius:99px;color:#1E2B4A;background:var(--peach-tag)}
+header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--cream) 88%,transparent);backdrop-filter:blur(12px)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:72px;gap:16px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-size:16px;white-space:nowrap}
+.logo .mark{width:34px;height:34px;border-radius:10px;background:#1E2B4A;color:#FFF8EE;display:grid;place-items:center;font-weight:800;font-size:14px;letter-spacing:-.04em}
+.logo b{font-weight:700}.logo span{font-weight:400;color:var(--soft)}
+nav ul{display:none;gap:26px;list-style:none;font-size:15px}
+nav a{text-decoration:none}nav a:hover{text-decoration:underline;text-underline-offset:4px}
+@media(min-width:960px){nav ul{display:flex}}
+.btn-out{display:inline-flex;align-items:center;min-height:44px;border:1.5px solid var(--ink);border-radius:99px;padding:0 18px;font-size:15px;font-weight:600;text-decoration:none;white-space:nowrap}
+.btn-out:hover{background:var(--ink);color:var(--cream)}
+.btn-cta{display:inline-flex;align-items:center;gap:10px;min-height:48px;background:var(--coral);color:#1E2B4A;border-radius:99px;padding:0 26px;font-weight:600;font-size:16px;text-decoration:none;box-shadow:0 8px 24px rgba(242,162,118,.35)}
+.btn-cta:hover{background:var(--coral-2)}
+.hact{display:flex;align-items:center;gap:10px}
+.langsw{display:inline-flex;border:1.5px solid var(--ink);border-radius:99px;padding:3px;gap:2px}
+.langsw a,.langsw span{font:600 13px var(--sans);padding:5px 11px;border-radius:99px;text-decoration:none;color:var(--ink);letter-spacing:.02em}
+.langsw span{background:var(--ink);color:var(--cream)}
+.langsw a:hover{background:var(--line)}
+.back{gap:6px}
+@media(max-width:600px){.back .lbl{display:none}.logo span:not(.mark){display:none}}
+.hero{padding:56px 0 32px}
+.where{font-size:15px;color:var(--soft);margin-bottom:14px}
+.hero h1{font-size:clamp(40px,6.2vw,72px);margin-bottom:24px;max-width:960px}
+.hero .lead{font-size:clamp(18px,2vw,20px);color:var(--soft);max-width:720px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:18px;margin-top:34px;max-width:860px}
+.deliv{display:grid;gap:12px;margin-top:32px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.deliv div{border-radius:18px;padding:18px 18px 20px}
+.deliv b{display:block;font-size:17px;font-weight:700;margin-bottom:6px}
+.deliv span{font-size:14.5px;color:var(--soft);display:block;line-height:1.45}
+.facts small{display:block;font-size:13px;color:var(--soft)}
+.facts b{font-size:15.5px;font-weight:600;line-height:1.35;display:block}
+section{padding:56px 0}
+@media(min-width:720px){section{padding:72px 0}}
+h2.mix{font-size:clamp(34px,4.8vw,54px);margin-bottom:14px;max-width:900px}
+.sub{color:var(--soft);font-size:18px;max-width:700px;margin-bottom:36px}
+.feature{border-radius:24px;overflow:hidden;background:#1E2B4A;color:#FFF8EE;display:grid}
+@media(min-width:880px){.feature{grid-template-columns:2fr 3fr}}
+.feature .side{background:#26355A;padding:36px 32px;display:flex;flex-direction:column;justify-content:flex-end;gap:14px}
+.feature .big{font-size:clamp(64px,9vw,104px);font-weight:700;letter-spacing:-.05em;line-height:.95}
+.feature .side p{color:#C9D1E4;font-size:15.5px;max-width:30ch}
+.feature .side .chips{display:flex;flex-wrap:wrap;gap:8px}
+.feature .side .chips span{font-size:12.5px;font-weight:600;border-radius:99px;padding:5px 11px;background:rgba(255,255,255,.1);color:#E8ECF5}
+.feature .main{padding:36px 32px}
+.feature .main .meta{font-size:14px;color:#AEB7CC;margin:14px 0 6px}
+.feature h3{font-size:clamp(24px,2.8vw,32px);font-weight:600;margin-bottom:18px}
+.feature ul{list-style:none;display:grid;gap:12px}
+.feature li{padding-left:20px;position:relative;color:#DDE3EF;font-size:16px}
+.feature li::before{content:"";position:absolute;left:0;top:.55em;width:8px;height:8px;border-radius:2px;background:var(--coral)}
+.feature li b{color:#fff}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.tile{border-radius:22px;padding:26px 24px;min-height:200px;display:flex;flex-direction:column}
+.tile .n{font-size:clamp(40px,5vw,56px);font-weight:700;letter-spacing:-.045em;line-height:1}
+.tile .l{font-weight:600;font-size:16px;margin-top:12px;line-height:1.3}
+.tile .s{font-size:14px;color:var(--soft);margin-top:8px}
+.t-butter{background:var(--butter)}.t-peach{background:var(--peach)}.t-sky{background:var(--sky)}.t-mint{background:var(--mint)}.t-lilac{background:var(--lilac)}
+.note{font-size:13.5px;color:var(--soft);margin-top:18px;max-width:80ch}
+.rows{border-top:1px solid var(--line)}
+.row{display:grid;gap:8px;padding:26px 0;border-bottom:1px solid var(--line)}
+@media(min-width:760px){.row{grid-template-columns:220px 1fr;gap:32px}}
+.row .k{font-size:12.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--soft);padding-top:3px}
+.row p+p{margin-top:10px}
+.row ul{list-style:none;display:grid;gap:8px}
+.row li{padding-left:18px;position:relative}
+.row li::before{content:"";position:absolute;left:0;top:.6em;width:7px;height:7px;border-radius:2px;background:var(--coral)}
+.row strong{font-weight:700}
+.board{border-radius:24px;background:#1E2B4A;padding:28px 20px 0;overflow:hidden}
+@media(min-width:720px){.board{padding:40px 48px 0}}
+.board .cap{color:#C9D1E4;font-size:14.5px;margin-bottom:22px;max-width:70ch}
+.board .cap b{color:#fff}
+.win{max-width:880px;margin:0 auto;background:#fff;border-radius:14px 14px 0 0;box-shadow:0 -10px 60px rgba(0,0,0,.35);overflow:hidden;font-size:13px;color:#2A3348}
+.win .bar{height:34px;background:#F3F1EC;display:flex;align-items:center;gap:6px;padding:0 14px;border-bottom:1px solid #E6E2DA}
+.win .bar i{width:10px;height:10px;border-radius:50%;background:#DCD6CB}
+.win .bar span{margin-left:12px;font-family:var(--mono);font-size:11px;color:#8B8578;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.win .in{padding:20px}
+.arch svg{display:block;width:100%;height:auto}
+.arch .bl{font-family:"JetBrains Mono",monospace;font-size:10.5px;fill:#8B8578}
+.arch .bx{fill:#F7F8FB;stroke:#E7EAF2}
+.arch .bc{fill:#FCE6D4;stroke:#F2A276}
+.arch .bd{fill:#1E2B4A}
+.arch .t1{fill:#1E2B4A;font-size:13px;font-weight:700;font-family:"Hanken Grotesk",sans-serif}
+.arch .t2{fill:#5E6680;font-size:11px;font-family:"Hanken Grotesk",sans-serif}
+.arch .w1{fill:#fff;font-size:13px;font-weight:700;font-family:"Hanken Grotesk",sans-serif}
+.arch .w2{fill:#C9D1E4;font-size:11px;font-family:"Hanken Grotesk",sans-serif}
+.arch .ln{stroke:#B9BFCF;stroke-width:1.4;fill:none}
+.arch .lc{stroke:#F2A276;stroke-width:1.8;fill:none;stroke-dasharray:5 4}
+.arch .ah{fill:#B9BFCF}.arch .ac{fill:#F2A276}
+.legend{display:flex;flex-wrap:wrap;gap:18px;font-size:12.5px;color:#5E6680;justify-content:center;padding:12px 0 4px}
+.legend i{display:inline-block;width:22px;border-top:2px solid #B9BFCF;vertical-align:middle;margin-right:6px}
+.legend i.c{border-top:2px dashed #F2A276}
+.chat{display:flex;flex-direction:column;gap:12px;max-width:600px;margin:0 auto}
+.chat .q{align-self:flex-end;background:#1E2B4A;color:#fff;padding:10px 14px;border-radius:16px 16px 4px;font-size:13.5px}
+.chat .a{align-self:flex-start;background:#F4F6FA;border:1px solid #E4E8F1;padding:12px 14px;border-radius:16px 16px 16px 4px;font-size:13.5px;max-width:94%}
+.chat table{border-collapse:collapse;margin:8px 0 6px;font-size:12.5px}
+.chat td{padding:3px 16px 3px 0}.chat td:last-child{text-align:right;font-family:var(--mono)}
+.mono{font-family:var(--mono);font-size:10.5px;color:#7D86A0}
+.ro{display:inline-block;margin-left:6px;background:#E3F2E8;color:#2E7A4A;border-radius:99px;padding:1px 8px;font-size:10.5px;font-family:var(--sans);font-weight:600}
+.trace{display:grid;gap:0;margin-top:14px;border-top:1px dashed #E4E8F1;padding-top:10px}
+.trace div{display:grid;grid-template-columns:92px 1fr;gap:10px;padding:4px 0;font-size:12px}
+.trace span:first-child{font-family:var(--mono);font-size:10.5px;color:#8A90A6;text-transform:uppercase}
+.st{display:inline-block;padding:2px 8px;border-radius:99px;font-size:11px;font-weight:600;background:#E3F2E8;color:#2E7A4A}
+.st.w{background:#FCE0D2;color:#B4502A}
+.cards{display:grid;gap:16px}
+@media(min-width:720px){.cards{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:1040px){.cards.c3{grid-template-columns:repeat(3,1fr)}}
+.dcard{border-radius:22px;padding:24px;display:flex;flex-direction:column;gap:10px}
+.dcard h3{font-size:21px;font-weight:700;letter-spacing:-.025em;line-height:1.2}
+.dcard p{font-size:15.5px}
+.dcard .no{font-size:14px;color:var(--soft);border-top:1px solid rgba(30,43,74,.12);padding-top:10px;margin-top:auto}
+.dcard .no b{color:var(--ink);font-weight:600}
+.dcard .pill{align-self:flex-start}
+.t-butter .pill{background:var(--butter-tag)}.t-sky .pill{background:var(--sky-tag)}.t-mint .pill{background:var(--mint-tag)}.t-lilac .pill{background:var(--lilac-tag)}
+:root[data-theme=dark] .pill{color:#F3EEE6}
+.two{display:grid;gap:16px}
+@media(min-width:880px){.two{grid-template-columns:1fr 1fr}}
+.box{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:26px 24px}
+.box h3{font-size:21px;font-weight:700;margin-bottom:14px;letter-spacing:-.025em}
+.box ul{list-style:none;display:grid;gap:10px}
+.box li{padding-left:18px;position:relative;font-size:15.5px}
+.box li::before{content:"";position:absolute;left:0;top:.6em;width:7px;height:7px;border-radius:2px;background:var(--coral)}
+.steps{display:grid;gap:14px}
+@media(min-width:760px){.steps{grid-template-columns:repeat(3,1fr)}}
+.step .dep{display:block;margin-top:10px;font-size:13.5px;color:var(--ink);font-weight:600}
+.step .dep::before{content:"→ ";color:var(--coral-2)}
+.step{border-top:2px solid var(--ink);padding-top:16px}
+.step .k{font-family:var(--mono);font-size:12px;color:var(--soft)}
+.step h3{font-size:20px;font-weight:700;margin:6px 0 8px;letter-spacing:-.02em}
+.step p{font-size:15px;color:var(--soft)}
+.res{display:grid;gap:0;border-top:1px solid var(--line)}
+.res div{display:grid;grid-template-columns:1fr auto;gap:6px 20px;padding:16px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.res b{font-weight:700;font-size:16.5px}
+.res span{color:var(--soft);font-size:15px;grid-column:1}
+.res em{font-style:normal;font-family:var(--mono);font-size:15px;grid-column:2;grid-row:1/span 2;align-self:center;text-align:right;white-space:nowrap}
+.limit{background:var(--peach);border-radius:22px;padding:24px 26px;margin-top:24px;max-width:900px}
+.limit b{display:block;font-size:13px;letter-spacing:.06em;text-transform:uppercase;margin-bottom:6px}
+.end{background:#1E2B4A;color:#FFF8EE;border-radius:28px;padding:44px 32px;margin:24px 0 0}
+.end h2{font-size:clamp(30px,4.4vw,48px);margin-bottom:14px}
+.end p{color:#C9D1E4;max-width:62ch;margin-bottom:24px}
+.end .btn-out{border-color:#FFF8EE;color:#FFF8EE;margin-left:6px}
+.end .acts{display:flex;flex-wrap:wrap;gap:10px}
+footer{padding:36px 0 56px;color:var(--soft);font-size:14px}
+.theme{border:1.5px solid var(--ink);background:none;color:var(--ink);border-radius:99px;min-height:40px;padding:0 14px;font:600 14px var(--sans);cursor:pointer}
+@media(max-width:600px){.win .in{padding:14px}.res em{font-size:13.5px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <a class="logo" href="../../"><span class="mark">LI</span><b>Léo</b><span>Ippolito</span></a>
+  <div class="hact"><a class="btn-out back" href="../../#trabalho">←<span class="lbl"> Portfólio</span></a><div class="langsw" role="group" aria-label="Idioma"><span aria-current="page">PT</span><a href="../../../en/cases/revops-agent/" hreflang="en" lang="en">EN</a></div></div>
+</div></header>
+
+<main id="top">
+<section class="hero"><div class="wrap">
+  <p class="where">Estudo de caso 1 de 2 · Árvore · construído com Claude Code · desde abril de 2026</p>
+  <h1 class="mix"><b>Um RevOps mais eficiente,</b> <span>com contexto e entregas aceleradas por IA.</span></h1>
+  <p class="lead">Montei com o Claude Code o cérebro técnico do RevOps: dados governados, regras de negócio escritas e um agente que só afirma número vindo de consulta real. Antes de colocar em uso, evoluí o agente por seis versões, refinando arquitetura, contexto e segurança até a v6.</p>
+  <div class="facts">
+    <div><small>Meu papel</small><b>Idealizei e levei o agente até a v6. Construo e formo o time para construir junto.</b></div>
+    <div><small>Escala</small><b>818 commits em 5 meses, 10 ferramentas em produção</b></div>
+    <div><small>Stack</small><b>Claude Code, RAG, MCP, Supabase, n8n, HubSpot</b></div>
+  </div>
+  <div class="deliv">
+    <div class="t-butter"><b>Micro apps</b><span>10 em produção: rotina de implementação, rotas de visita no Brasil e nos EUA, coleta em eventos sem internet, gerador de propostas e revisão executiva com IA.</span></div>
+    <div class="t-mint"><b>Automações</b><span>HubSpot e n8n mantendo funil, renovação e preço atualizados: ~2.400 tarefas por mês, sem erro.</span></div>
+    <div class="t-sky"><b>Conferências de dados</b><span>Contrato, valor de renovação e duplicidade checados toda semana, com aviso para quem corrige.</span></div>
+    <div class="t-peach"><b>Dados e contexto</b><span>Espelho do CRM a cada 30 minutos, históricos preservados e um agente que responde com as regras oficiais.</span></div>
+  </div>
+</div></section>
+
+<section style="padding-top:8px"><div class="wrap">
+  <div class="feature">
+    <div class="side">
+      <div class="big">~780h</div>
+      <p>de trabalho manual poupadas entre maio e outubro. Tempo que o time passou a usar em análise e construção.</p>
+      <div class="chips"><span>0 erro em ~2.400 tarefas/mês</span><span>375 revisões de segurança</span><span>100% no eval de recuperação</span></div>
+    </div>
+    <div class="main">
+      <span class="pill">Em 30 segundos</span>
+      <p class="meta">Problema, solução e resultado</p>
+      <h3>O time de tecnologia escalou com IA. Fiz o mesmo com o RevOps.</h3>
+      <ul>
+        <li><b>Problema:</b> demanda crescendo, um time de três pessoas e nenhum plano de contratação. As regras de como o dado funciona estavam na cabeça de poucos.</li>
+        <li><b>Solução:</b> um repositório que reúne dados, contexto da empresa, skills e automações. O Claude Code do time e um app de chat leem desse repositório.</li>
+        <li><b>Resultado:</b> o RevOps passou a criar micro apps, bancos de dados e automações sem depender de engenharia, e com segurança.</li>
+      </ul>
+    </div>
+  </div>
+</div></section>
+
+<section id="numeros"><div class="wrap">
+  <h2 class="mix"><b>Resultados</b> <span>em seis meses.</span></h2>
+  <p class="sub">Contagens do banco, do CRM, das automações e do GitHub, com corte em outubro de 2026. As horas são estimativa conservadora: casos × minutos manuais por caso.</p>
+  <div class="tiles">
+    <div class="tile t-butter"><span class="n">~3.800</span><span class="l">correções escritas no CRM</span><span class="s">por automação ou lote autorizado</span></div>
+    <div class="tile t-peach"><span class="n">9%</span><span class="l">dos contratos conferidos tinham erro de valor</span><span class="s">encontrados e corrigidos na origem</span></div>
+    <div class="tile t-sky"><span class="n">−95%</span><span class="l">nas pendências de valor de clientes</span><span class="s">em uma semana, com a conferência automática</span></div>
+    <div class="tile t-mint"><span class="n">10</span><span class="l">ferramentas internas em uso</span><span class="s">todas sobre o mesmo padrão de segurança</span></div>
+  </div>
+</div></section>
+
+<section id="problema"><div class="wrap">
+  <h2 class="mix"><b>O gargalo não era dado.</b> <span>Era gente e conhecimento.</span></h2>
+  <div class="rows">
+    <div class="row"><span class="k">O problema</span><div><p>Três pessoas atendiam marketing, vendas, CS, implementação e diretoria, e a empresa não ia contratar. Pergunta de dado levava horas ou dias e dependia de quem respondia. Campos críticos do CRM eram preenchidos à mão e envelheciam, contaminando relatório e forecast.</p></div></div>
+    <div class="row"><span class="k">Por que agora</span><div><p>No começo de 2026, a IA mudou a forma de trabalhar do time de tecnologia. Toda automação do RevOps ainda dependia de engenharia, e a IA era usada solta, sem estrutura nem segurança. Eu quis dar ao RevOps a mesma virada.</p></div></div>
+    <div class="row"><span class="k">A aposta</span><div><p>Tratar o contexto da empresa como ativo. Cada entrega do time vira contexto que a IA lê, e por isso a próxima entrega sai mais rápido. Hoje todo mundo fala de "contexto para IA". Aqui ele já está escrito, versionado e com dono.</p></div></div>
+    <div class="row"><span class="k">O resultado que eu queria</span><div><ul><li>Fazer mais com o mesmo time, trocando trabalho manual por automação auditável.</li><li>Um time de negócio construindo integrações, APIs, bancos, MCPs e apps no design system da empresa.</li><li>Nenhuma métrica afirmada sem consulta real por trás.</li></ul></div></div>
+  </div>
+</div></section>
+
+<section id="arquitetura"><div class="wrap">
+  <h2 class="mix"><b>Quatro camadas,</b> <span>e a IA nunca escreve em sistema.</span></h2>
+  <p class="sub">Os dados entram por um espelho governado e o conhecimento fica escrito e versionado. O Claude Code do time e o app de chat leem essa base. Para escrever no CRM, só jobs sem IA.</p>
+  <div class="board">
+    <p class="cap"><b>Arquitetura do RevOps Agent.</b> A linha coral é o único caminho de escrita: jobs com allowlist de campos, idempotência e kill switch.</p>
+    <div class="win arch"><div class="bar"><i></i><i></i><i></i><span>revops-agent · arquitetura</span></div><div class="in">
+      <svg viewBox="0 0 840 470" role="img" aria-label="Fontes de dados alimentam um espelho em camadas no Supabase; o contexto versionado alimenta o Claude Code, o app de chat e os jobs; só os jobs escrevem no CRM e no Slack">
+        <defs>
+          <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="ah" d="M0,0L10,5L0,10z"/></marker>
+          <marker id="c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="ac" d="M0,0L10,5L0,10z"/></marker>
+        </defs>
+        <text class="bl" x="0" y="12">01 · FONTES</text>
+        <rect class="bx" x="0" y="22" width="195" height="48" rx="10"/><text class="t1" x="14" y="43">HubSpot e Pipedrive</text><text class="t2" x="14" y="60">um CRM por produto</text>
+        <rect class="bx" x="215" y="22" width="195" height="48" rx="10"/><text class="t1" x="229" y="43">PandaDoc e planilhas</text><text class="t2" x="229" y="60">contratos e apoio</text>
+        <rect class="bx" x="430" y="22" width="195" height="48" rx="10"/><text class="t1" x="444" y="43">ClickHouse</text><text class="t2" x="444" y="60">uso do produto</text>
+        <rect class="bx" x="645" y="22" width="195" height="48" rx="10"/><text class="t1" x="659" y="43">Ferramentas desligadas</text><text class="t2" x="659" y="60">histórico preservado</text>
+        <path class="ln" d="M97 70V108M312 70V108M527 70V108M742 70V108" marker-end="url(#a)"/>
+        <text class="bl" x="0" y="104">02 · DADOS</text>
+        <rect class="bc" x="0" y="112" width="840" height="52" rx="10"/><text class="t1" x="14" y="134">Espelho do CRM no Supabase, em camadas bronze → prata → ouro</text><text class="t2" x="14" y="152">carga a cada 30 min · pgvector para o RAG · RLS · catálogo e saúde de cada job</text>
+        <path class="ln" d="M420 164V198" marker-end="url(#a)"/>
+        <text class="bl" x="0" y="194">03 · CONTEXTO</text>
+        <rect class="bd" x="0" y="202" width="840" height="52" rx="10"/><text class="w1" x="14" y="224">~60 regras de negócio · ~40 skills · decisões registradas · contexto de cada projeto</text><text class="w2" x="14" y="242">muda só por pull request com dono · reindexado no RAG a cada merge</text>
+        <path class="ln" d="M137 254V288M420 254V288M703 254V288" marker-end="url(#a)"/>
+        <text class="bl" x="0" y="284">04 · QUEM USA</text>
+        <rect class="bx" x="0" y="292" width="270" height="66" rx="10"/><text class="t1" x="14" y="315">Claude Code do time</text><text class="t2" x="14" y="333">análises, micro apps, ETLs</text><text class="t2" x="14" y="349">MCPs de CRM, banco e deploy</text>
+        <rect class="bx" x="285" y="292" width="270" height="66" rx="10"/><text class="t1" x="299" y="315">App de chat da liderança</text><text class="t2" x="299" y="333">roteador por tipo de pergunta</text><text class="t2" x="299" y="349">só leitura · custo por resposta</text>
+        <rect class="bc" x="570" y="292" width="270" height="66" rx="10"/><text class="t1" x="584" y="315">Jobs sem IA</text><text class="t2" x="584" y="333">GitHub Actions e n8n</text><text class="t2" x="584" y="349">allowlist · idempotência · kill switch</text>
+        <path class="ln" d="M137 358V398M420 358V398" marker-end="url(#a)"/>
+        <path class="lc" d="M705 358V398" marker-end="url(#c)"/>
+        <rect class="bx" x="0" y="404" width="555" height="46" rx="10"/><text class="t1" x="14" y="432">Respostas, análises e apps, com número vindo de consulta real</text>
+        <rect class="bc" x="570" y="404" width="270" height="46" rx="10"/><text class="t1" x="584" y="432">Escrita no CRM e no Slack</text>
+      </svg>
+      <div class="legend"><span><i></i>leitura</span><span><i class="c"></i>escrita, só por jobs</span></div>
+    </div></div>
+  </div>
+  <div class="rows" style="margin-top:36px">
+    <div class="row"><span class="k">Uma base, dois usos</span><p>O time usa a base no Claude Code, com humano no loop. A liderança pergunta sozinha pelo app de chat. Toda automação, seja no HubSpot, no n8n ou no GitHub Actions, nasce no repositório. Por isso fica versionada e a IA enxerga.</p></div>
+    <div class="row"><span class="k">Roteador</span><p>Um modelo barato classifica a pergunta em ~13 tipos. Cada tipo carrega as regras de que precisa, lidas pelo caminho exato do arquivo, e só as ferramentas certas. A busca semântica entra como apoio.</p></div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <h2 class="mix"><b>Como uma pergunta</b> <span>vira resposta.</span></h2>
+  <p class="sub">A resposta vem em linguagem de negócio, sem SQL, com a fonte e o rastro do que o agente fez. Os valores abaixo são fictícios.</p>
+  <div class="board">
+    <div class="win"><div class="bar"><i></i><i></i><i></i><span>RevOps Agent · nova conversa</span></div><div class="in">
+      <div class="chat">
+        <div class="q">Quantas renovações deste trimestre estão em risco?</div>
+        <div class="a"><b>14 renovações</b> estão em risco, 5 a mais que no trimestre passado. A maior parte vem de queda de uso.
+          <table><tbody><tr><td>Queda de uso</td><td>8</td></tr><tr><td>Sem negócio aberto</td><td>4</td></tr><tr><td>Chamados em aberto</td><td>2</td></tr></tbody></table>
+          <span class="mono">Fonte: espelho do CRM + uso do produto</span><span class="ro">somente leitura</span>
+          <div class="trace">
+            <div><span>Tipo</span><span>Renovação e risco · modelo médio</span></div>
+            <div><span>Regras</span><span>definição de risco · funil de renovação · organograma</span></div>
+            <div><span>Consultas</span><span>2 no Postgres, 1 no ClickHouse · 3 de no máximo 8</span></div>
+            <div><span>Custo</span><span>tokens e custo gravados · prompt com cache</span></div>
+          </div>
+        </div>
+      </div>
+    </div></div>
+  </div>
+</div></section>
+
+<section id="decisoes"><div class="wrap">
+  <h2 class="mix"><b>Sete decisões</b> <span>que definem o sistema.</span></h2>
+  <p class="sub">Cada uma está registrada no repositório, com o contexto da época e a alternativa que descartei.</p>
+  <div class="cards c3">
+    <div class="dcard t-peach"><span class="pill">Segurança</span><h3>A IA só lê. Jobs sem IA escrevem.</h3><p>Erro de modelo não pode virar erro de dado em produção. Os jobs têm allowlist de campos, idempotência, teto por rodada e kill switch.</p><p class="no"><b>Descartei:</b> o desenho original, em que o agente escrevia no CRM.</p></div>
+    <div class="dcard t-sky"><span class="pill">Arquitetura</span><h3>Regra obrigatória lida pelo caminho exato</h3><p>Busca semântica é probabilística, e regra de negócio não pode depender de sorte. A busca entra como apoio.</p><p class="no"><b>Descartei:</b> RAG puro, só com os trechos mais parecidos.</p></div>
+    <div class="dcard t-butter"><span class="pill">Arquitetura</span><h3>RAG em vez de fine-tuning</h3><p>As regras mudam toda semana. Com RAG, um merge já atualiza o agente, e dá para auditar o que ele leu.</p><p class="no"><b>Descartei:</b> treinar um modelo próprio.</p></div>
+    <div class="dcard t-mint"><span class="pill">Custo</span><h3>O modelo certo para cada pergunta</h3><p>Pergunta de contagem não paga modelo grande. O modelo forte fica para o que exige.</p><p class="no"><b>Descartei:</b> um modelo grande para tudo.</p></div>
+    <div class="dcard t-lilac"><span class="pill">Acesso</span><h3>Allowlist, não filtro por cargo</h3><p>Filtro de conteúdo por cargo erra em silêncio. Allowlist erra de forma visível e reversível.</p><p class="no"><b>Descartei:</b> filtrar trecho a trecho por cargo.</p></div>
+    <div class="dcard t-peach"><span class="pill">Dados</span><h3>Espelho do CRM, não API ao vivo</h3><p>Permite cruzar fontes, não esbarra em limite de requisição e responde rápido.</p><p class="no"><b>Descartei:</b> consultar o CRM a cada pergunta.</p></div>
+  </div>
+  <div class="dcard t-sky" style="margin-top:16px"><span class="pill">Qualidade</span><h3>Contrato associado só por ID</h3><p>Em dado financeiro, um erro silencioso custa mais que uma fila de revisão. O que não casa vai para revisão humana.</p><p class="no"><b>Descartei:</b> associar por nome, com match aproximado.</p></div>
+</div></section>
+
+<section id="custo"><div class="wrap">
+  <h2 class="mix"><b>Custo e segurança</b> <span>pensados para produção.</span></h2>
+  <div class="two" style="margin-top:28px">
+    <div class="box"><h3>Custo e tokens</h3><ul>
+      <li>Classificação com modelo barato, de no máximo 20 tokens, antes de qualquer chamada cara.</li>
+      <li>Cache nas partes estáveis do prompt. O que muda por pergunta fica depois do cache.</li>
+      <li>Teto de 8 consultas por pergunta e resultado devolvido em amostra.</li>
+      <li>Tokens e custo estimado gravados por resposta.</li>
+      <li>~US$ 0,06 por mensagem personalizada de pré-vendas e poucos dólares para 93 narrativas de revisão executiva.</li>
+    </ul></div>
+    <div class="box"><h3>Segurança</h3><ul>
+      <li>Login corporativo, lista de acesso e permissão separada para cada aplicação.</li>
+      <li>A IA só lê, com as travas no código, não só no prompt.</li>
+      <li>Revisão de segurança automática em todo PR.</li>
+      <li>Catálogo de tudo que roda, com alertas e um agente de plantão.</li>
+    </ul></div>
+  </div>
+</div></section>
+
+<section id="resultados"><div class="wrap">
+  <h2 class="mix"><b>O que já roda</b> <span>sobre a mesma base.</span></h2>
+  <div class="res" style="margin-top:28px">
+    <div><b>Automações HubSpot e n8n</b><span>Solução fechada, renovação, preço líquido e etapa do funil preenchidos sem digitação</span><em>~3.300 registros</em></div>
+    <div><b>Conferência de contratos</b><span>Valor assinado contra o valor no CRM, com aviso para quem corrige</span><em>~27% com alerta</em></div>
+    <div><b>Rotina de implementação</b><span>Guia semanal priorizado para os consultores</span><em>441 guias · 6.651 ações</em></div>
+    <div><b>Coleta em eventos, sem internet</b><span>Registros que chegam ao CRM sem redigitação</span><em>2.482 registros</em></div>
+    <div><b>Gerador de propostas</b><span>Proposta comercial montada a partir do CRM</span><em>117 propostas</em></div>
+    <div><b>Revisão executiva com IA</b><span>Narrativa por cliente, gerada a poucos dólares no total</span><em>103 revisões</em></div>
+    <div><b>Espelho e arquivamento</b><span>Base única para o agente e histórico salvo antes de desligar ferramentas</span><em>~2,7 mi registros</em></div>
+  </div>
+  <div class="limit"><b>O que ainda não está bom</b>Quase todo o uso acontece no Claude Code do time, e esse uso não tem log consolidado. O app de chat da liderança ainda tem adoção baixa, e o custo por pergunta foi desenhado mas ainda não tem série medida. São as duas próximas frentes.</div>
+</div></section>
+
+<section id="negocio"><div class="wrap">
+  <h2 class="mix"><b>Visão de negócio:</b> <span>RevOps como alavanca de margem.</span></h2>
+  <p class="sub">O agente é o meio. O que importa para a empresa é crescer a operação de receita sem crescer o custo na mesma proporção.</p>
+  <div class="rows">
+    <div class="row"><span class="k">Para a empresa</span><div><ul><li><strong>Eficiência:</strong> trabalho manual vira automação auditável, e o time usa o tempo em análise e construção.</li><li><strong>Qualidade da receita:</strong> contrato, valor e funil conferidos toda semana. Erro de valor aparece antes de virar forecast errado.</li><li><strong>Velocidade de decisão:</strong> a liderança tem resposta em minutos, com a regra oficial por trás.</li></ul></div></div>
+    <div class="row"><span class="k">Por que se repete</span><p>Toda empresa B2B tem CRM sujo, regra de negócio na cabeça de poucas pessoas e um time de operação que não acompanha o crescimento. O padrão (dado governado, contexto escrito, IA que só lê e jobs que escrevem) serve para qualquer uma delas, e a versão aberta no GitHub prova que ele independe dos dados da Árvore.</p></div>
+    <div class="row"><span class="k">O que eu trago de negócio</span><div><ul><li>Sete anos na Árvore: entrei como analista pleno, com a empresa em 70 pessoas, e criei a área de RevOps do zero.</li><li>Liderei uma área de Business Operations com seis pessoas, atendendo a empresa inteira.</li><li>Trabalho direto com diretoria, sócios e investidores em dados, análise e planejamento.</li></ul></div></div>
+  </div>
+  <div class="feature" style="margin-top:36px">
+    <div class="side"><div class="big" style="font-size:clamp(44px,6vw,64px)">Builder</div><p>Conhecimento de negócio com capacidade técnica para construir a solução.</p></div>
+    <div class="main"><span class="pill">Onde quero estar</span><p class="meta">Intraempreendedorismo com IA</p><h3>Perto do problema de negócio, construindo a solução de ponta a ponta.</h3><ul>
+      <li>Por anos eu enxergava o que precisava ser feito e dependia de outra área para construir. Com a IA isso mudou, e é esse o espaço onde eu quero estar.</li>
+      <li>Ambientes que tratam operação, dados e IA como alavanca de crescimento, não como suporte.</li>
+      <li>Liberdade para identificar o problema, decidir o caminho e entregar, com responsabilidade sobre custo e segurança.</li>
+    </ul></div>
+  </div>
+</div></section>
+
+<section id="caminho"><div class="wrap">
+  <h2 class="mix"><b>Caminho crítico:</b> <span>cada etapa destravou a seguinte.</span></h2>
+  <p class="sub">A ordem não foi acaso. A IA só podia responder com confiança depois que o dado estava governado, e só podia ganhar mais usuários depois que a segurança existia.</p>
+  <div class="steps">
+    <div class="step"><span class="k">01 · jan–mar</span><h3>Estudo</h3><p>IA, automação, APIs e MCP. O primeiro agente lia um único documento e não deu conta de perguntas reais.</p><span class="dep">Destravou: entender que o agente precisava de uma base estruturada, não de um documento.</span></div>
+    <div class="step"><span class="k">02 · abr–mai</span><h3>Fundação</h3><p>Repositório em três camadas: regras, skills e código. Primeiro app em produção e integração com os dois CRMs.</p><span class="dep">Destravou: um lugar único e versionado para regra, contexto e código.</span></div>
+    <div class="step"><span class="k">03 · jun–jul</span><h3>Segurança e conhecimento</h3><p>Validação de entrada, RLS e allowlist. Métricas oficiais escritas. Primeira conferência automática.</p><span class="dep">Destravou: abrir o acesso para mais gente e automatizar escrita com segurança.</span></div>
+    <div class="step"><span class="k">04 · ago</span><h3>Escala</h3><p>Micro apps, jobs de contrato e arquivamento. Depois de um incidente, todo código passou a entrar por PR.</p><span class="dep">Destravou: volume de entregas com a disciplina de revisão por PR.</span></div>
+    <div class="step"><span class="k">05 · set</span><h3>O agente de verdade</h3><p>RAG com avaliação, roteador, custo por resposta. O agente antigo foi desligado para haver uma só fonte de verdade.</p><span class="dep">Destravou: respostas confiáveis para a liderança, sem passar pelo time.</span></div>
+    <div class="step"><span class="k">06 · out–dez</span><h3>Operação e versão aberta</h3><p>Avaliações de ponta a ponta, plantão automático e a arquitetura recriada em código aberto.</p><span class="dep">Próximo: medir adoção e custo por pergunta, e levar o padrão a outras áreas.</span></div>
+  </div>
+  <div class="end">
+    <h2 class="mix"><b>A arquitetura</b> <span>está aberta no GitHub.</span></h2>
+    <p>Recriei o sistema numa empresa fictícia, com 588 testes. Roda em três comandos, sem chave de API, e não inclui nenhum dado, prompt ou schema real.</p>
+    <div class="acts"><a class="btn-cta" href="https://github.com/leoippolitos-svg/revops-agent">Ver o repositório →</a><a class="btn-out" href="../../#trabalho">Portfólio</a></div>
+  </div>
+</div></section>
+</main>
+<footer><div class="wrap">Léo Ippolito · Dezembro de 2026 · Números com corte em outubro de 2026.</div></footer>
+</body>
+</html>
