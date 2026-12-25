@@ -1,0 +1,1210 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Desafio GTM Atom</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231E2B4A'/%3E%3Ctext x='16' y='21' font-family='Arial' font-weight='700' font-size='13' fill='%23FFF8EE' text-anchor='middle'%3ELI%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap">
+<style>
+:root{--cream:#FFF8EE;--ink:#1E2B4A;--soft:#5E6680;--line:#E9DFD0;--card:#fff;--butter:#FCF3C9;--sky:#DCEBF7;--peach:#FCE6D4;--mint:#DDF0E3;--lilac:#ECE2F7;--tag:#F6CDAE;--coral:#F6B48C;color-scheme:light}
+:root[data-theme=dark]{--cream:#141B2E;--ink:#F3EEE6;--soft:#A9B0C6;--line:#2C3754;--card:#1B2440;--butter:#3A3520;--sky:#1F3350;--peach:#3E2C22;--mint:#1F3A2C;--lilac:#2E2742;color-scheme:dark}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{background:var(--cream);color:var(--ink);font:500 17px/1.55 "Hanken Grotesk",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:inherit}.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+h1,h2,h3{letter-spacing:-.035em;line-height:1.05;text-wrap:balance}.mix b{font-weight:700}.mix span{font-weight:400}
+.soft{color:var(--soft)}section{padding:60px 0}h2{font-size:clamp(33px,4.8vw,54px);margin-bottom:16px;max-width:900px}
+.sub{color:var(--soft);font-size:18px;max-width:720px;margin-bottom:34px}h3.t{font-size:26px;font-weight:700;margin:44px 0 12px}p.t{max-width:720px;margin-bottom:18px}
+.butter{background:var(--butter)}.sky{background:var(--sky)}.peach{background:var(--peach)}.mint{background:var(--mint)}.lilac{background:var(--lilac)}
+.cards{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr))}
+.c{border-radius:20px;padding:22px}.c b.h{display:block;font-size:19px;font-weight:700;letter-spacing:-.02em;line-height:1.2;margin-bottom:8px}.c p{font-size:16px;line-height:1.5}.c p+p{margin-top:10px}
+.pill{display:inline-block;font-size:13px;font-weight:600;padding:5px 12px;border-radius:99px;background:var(--tag);color:#1E2B4A}
+.rows{border-top:1px solid var(--line)}.row{display:grid;gap:6px;padding:22px 0;border-bottom:1px solid var(--line)}.row>b{font-size:18px;font-weight:700;letter-spacing:-.02em;line-height:1.3}.row p{max-width:72ch}.row p+p{margin-top:8px}
+.note{font-size:14px;color:var(--soft);margin-top:14px;max-width:80ch}
+@media(min-width:720px){.wrap{padding:0 32px}section{padding:76px 0}.row{grid-template-columns:230px 1fr;gap:32px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{position:sticky;top:0;z-index:5;background:var(--cream)}header .wrap{display:flex;align-items:center;justify-content:space-between;height:72px;gap:16px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-size:16px;white-space:nowrap}.logo i{width:34px;height:34px;border-radius:10px;background:#1E2B4A;color:#FFF8EE;display:grid;place-items:center;font:800 14px "Hanken Grotesk",sans-serif}.logo span{font-weight:400;color:var(--soft)}
+header nav{display:none;gap:22px;font-size:15px}header nav a{text-decoration:none}header nav a:hover{text-decoration:underline;text-underline-offset:4px}
+.out{display:inline-flex;align-items:center;min-height:44px;border:1.5px solid var(--ink);border-radius:99px;padding:0 18px;font-size:15px;font-weight:600;text-decoration:none;white-space:nowrap}.out:hover{background:var(--ink);color:var(--cream)}
+@media(min-width:980px){header nav{display:flex}}
+.hero{padding:44px 0 30px}.where{font-size:15px;color:var(--soft);margin-bottom:14px}h1{font-size:clamp(39px,6.2vw,70px);margin-bottom:22px;max-width:960px}.lead{font-size:clamp(18px,2vw,20px);color:var(--soft);max-width:740px}
+.feature{border-radius:24px;overflow:hidden;background:#1E2B4A;color:#FFF8EE;display:grid;margin-top:40px}.side{background:#26355A;padding:32px 28px;display:grid;gap:20px;align-content:center}.side p{color:#C9D1E4;font-size:15.5px}.side strong{color:#fff}
+.dots{display:grid;grid-template-columns:repeat(10,1fr);gap:12px;max-width:330px}.dots i{aspect-ratio:1;border-radius:50%;background:#4A5C85}.dots i.on{background:var(--coral);transform:scale(1.4)}
+.main{padding:34px 30px}.main h3{font-size:clamp(24px,2.8vw,32px);font-weight:600;margin:16px 0 18px}.main ul{list-style:none;display:grid;gap:13px}.main li{padding-left:20px;position:relative;color:#DDE3EF;font-size:16.5px}.main li::before{content:"";position:absolute;left:0;top:.55em;width:8px;height:8px;border-radius:2px;background:var(--coral)}.main li b{color:#fff}
+@media(min-width:880px){.feature{grid-template-columns:2fr 3fr}}
+</style>
+<style>.act{display:flex;gap:10px;align-items:center}.lang{display:inline-flex;border:1.5px solid var(--ink);border-radius:99px;padding:3px;gap:2px}.lang button{font:600 14px "Hanken Grotesk",sans-serif;min-width:40px;min-height:38px;border:0;border-radius:99px;background:none;color:var(--ink);cursor:pointer}.lang button[aria-pressed=true]{background:var(--ink);color:var(--cream)}.lang button:focus-visible{outline:3px solid var(--coral)}header nav{white-space:nowrap;gap:15px;font-size:14px}@media(max-width:1139px){header nav{display:none}}@media(max-width:600px){.out{display:none}}</style><header><div class="wrap">
+  <a class="logo" href="https://leoippolitos.com/pt/"><i>LI</i><b>Léo</b><span>Ippolito</span></a>
+  <nav aria-label="Seções"><a href="#p1"><t-x>1. Qualificar</t-x></a><a href="#p2"><t-x>2. Personalizar</t-x></a><a href="#p3"><t-x>3. Handoff</t-x></a><a href="#mapa"><t-x>Mapa</t-x></a><a href="#p4"><t-x>4. Stack</t-x></a><a href="#p5"><t-x>5. Melhorar</t-x></a><a href="#alem"><t-x>Além do pedido</t-x></a></nav>
+  <div class="act"><div class="lang" role="group" aria-label="Idioma / Language / Idioma"><button id="l-pt" lang="pt-BR" aria-pressed="true">PT</button><button id="l-en" lang="en" aria-pressed="false">EN</button><button id="l-es" lang="es" aria-pressed="false">ES</button></div><a class="out" id="pf" href="https://leoippolitos.com/pt/"><t-x>Portfólio</t-x></a></div>
+</div></header>
+<main>
+<section class="hero"><div class="wrap">
+  <p class="where"><t-x>Desafio GTM Engineer · Atom · dezembro de 2026</t-x></p>
+  <h1 class="mix"><b><t-x>O BDR só fala com quem importa</t-x></b> <span><t-x>e já chega sabendo o que dizer.</t-x></span></h1>
+  <p class="lead"><t-x>Aqui eu mostro como eu sairia do CRM de hoje, que está cheio de contato que não importa, até o BDR abrir uma conta e já conseguir trabalhar nela.</t-x></p>
+  <div class="feature">
+    <div class="side">
+      <div class="dots" id="dots" role="img" aria-label="100 pontos representam os contatos de uma empresa. Quatro estão destacados."></div>
+      <p><strong><t-x>Uma empresa com 100 contatos onde só 4 importam.</t-x></strong> <t-x>Hoje é o BDR que procura esses 4 na mão. Os números são só um exemplo.</t-x></p>
+    </div>
+    <div class="main">
+      <span class="pill"><t-x>Em 30 segundos</t-x></span>
+      <h3><t-x>Contato vocês já têm. Falta saber com quem falar primeiro.</t-x></h3>
+      <ul>
+        <li><b><t-x>O problema:</t-x></b> <t-x>o BDR recebe um monte de contato sem saber quem é bom e quem vem antes. E a campanha acaba indo para gente que nunca vai comprar.</t-x></li>
+        <li><b><t-x>O que eu faria:</t-x></b> <t-x>olhar primeiro a empresa e depois a pessoa. Só gasto tempo e dinheiro com pesquisa e mensagem em quem passar nas duas.</t-x></li>
+        <li><b><t-x>Onde a Atom entra:</t-x></b> <t-x>a gente usa a própria Atom para atender, qualificar e retomar os leads. Assim quem chega já vê o produto funcionando.</t-x></li>
+      </ul>
+    </div>
+  </div>
+</div></section>
+
+
+<section id="p1"><div class="wrap">
+  <h2 class="mix"><b><t-x>1. Primeiro a empresa.</t-x></b> <span><t-x>Depois a pessoa.</t-x></span></h2>
+  <p class="sub"><t-x>Não faz sentido pesquisar 100 pessoas de uma empresa que não vai comprar. Então eu só olho o contato depois que a empresa passa.</t-x></p>
+  <h3 class="t"><t-x>O que eu olho na empresa</t-x></h3>
+  <div class="rows">
+    <div class="row"><b><t-x>Um CRM que conecta com a Atom</t-x></b><p><t-x>HubSpot, Salesforce ou Zoho, por exemplo. Dá para descobrir pelo site, pelas vagas abertas e pelos dados de tecnologia da Clay. Isso dá pontos mas não elimina ninguém.</t-x></p></div>
+    <div class="row"><b><t-x>Venda de verdade pelo WhatsApp</t-x></b><p><t-x>É aqui que a Atom faz diferença. Dá para perceber pelo botão de WhatsApp no site, pelos anúncios que levam para a conversa, pelo número de unidades e pelas vagas de SDR ou atendimento.</t-x></p></div>
+    <div class="row"><b><t-x>Dinheiro para investir</t-x></b><p><t-x>Olho o faturamento estimado, o valor de cada venda e se teve investimento ou expansão recente. Se a empresa está crescendo ela vai precisar atender mais gente.</t-x></p></div>
+  </div>
+  <h3 class="t"><t-x>Como a empresa vira A, B ou C</t-x></h3>
+  <p class="t"><t-x>Cada empresa soma até 100 pontos. Com 30 ou mais ela tem fit e segue no processo. Coloquei mais peso no WhatsApp porque é onde a Atom resolve o problema.</t-x></p>
+  <style>.pts{display:grid;gap:14px;max-width:820px;margin-bottom:26px}.pts div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 14px;font-weight:600}.pts i{grid-column:1/-1;height:14px;border-radius:99px;background:linear-gradient(90deg,var(--coral) var(--w),var(--line) var(--w))}</style>
+  <div class="pts">
+    <div style="--w:40%"><span><t-x>Venda pelo WhatsApp</t-x></span><b>40</b><i></i></div>
+    <div style="--w:25%"><span><t-x>Dinheiro para investir</t-x></span><b>25</b><i></i></div>
+    <div style="--w:20%"><span><t-x>Momento da empresa, como loja nova, investimento ou contratação</t-x></span><b>20</b><i></i></div>
+    <div style="--w:15%"><span><t-x>CRM que conecta com a Atom</t-x></span><b>15</b><i></i></div>
+  </div>
+  <div class="cards">
+    <div class="c peach"><b class="h"><t-x>A: 75 pontos ou mais</t-x></b><p><t-x>O BDR começa por aqui. Vale pesquisar mais e escrever uma mensagem bem específica.</t-x></p></div>
+    <div class="c butter"><b class="h"><t-x>B: de 50 a 74</t-x></b><p><t-x>O BDR liga depois das contas A. A mensagem usa o contexto da empresa.</t-x></p></div>
+    <div class="c sky"><b class="h"><t-x>C: de 30 a 49</t-x></b><p><t-x>Fica por último na fila. Se engajar, sobe de prioridade.</t-x></p></div>
+    <div class="c lilac"><b class="h"><t-x>Menos de 30</t-x></b><p><t-x>Ainda não tem fit. Continua com marketing e a gente avalia de novo se algo mudar.</t-x></p></div>
+  </div>
+  <p class="t" style="margin-top:20px"><t-x>Esses pesos são o meu ponto de partida. Eu compararia com os clientes que vocês já ganharam e perderam para ajustar. Pelo que vi no site e na imprensa, automotivo e educação são onde vocês são mais fortes, então eu começaria por um deles.</t-x></p>
+  <h3 class="t"><t-x>Quem a gente procura dentro dela</t-x></h3>
+  <div class="cards">
+    <div class="c peach"><b class="h"><t-x>Quem decide</t-x></b><p><t-x>CRO, diretor ou head de vendas, diretor ou head de marketing. Em empresa menor, o CEO.</t-x></p></div>
+    <div class="c butter"><b class="h"><t-x>Quem abre a porta</t-x></b><p><t-x>RevOps, CRM e marketing digital. É quem costuma sentir o problema todo dia.</t-x></p></div>
+    <div class="c mint"><b class="h"><t-x>Quem usa ou valida</t-x></b><p><t-x>Atendimento, pós-venda e TI. Ajudam na decisão mas eu não começaria por eles.</t-x></p></div>
+    <div class="c lilac"><b class="h"><t-x>Quem fica de fora</t-x></b><p><t-x>Todo o resto. Continua recebendo conteúdo por email e só vai para vendas se pedir contato.</t-x></p></div>
+  </div>
+  <p class="t" style="margin-top:20px"><t-x>Se mais de uma pessoa servir, o BDR começa por quem já interagiu com a gente. Depois vem quem tem um motivo recente para conversar, como um cargo novo ou um post sobre o assunto. Se ninguém tiver um sinal ele começa por quem decide. E fala com uma pessoa por vez para não parecer spam dentro da empresa.</t-x></p>
+  <h3 class="t"><t-x>E os contatos que já estão no Attio?</t-x></h3>
+  <p class="t"><t-x>Acho que aqui está a maior dor de vocês. Quando a gente avalia a empresa já dá para descobrir quem ocupa os cargos que importam e comparar com o que está no CRM. Aí cada contato fica com um status:</t-x></p>
+  <div class="rows">
+    <div class="row"><b><t-x>Confirmado</t-x></b><p><t-x>A pessoa está no Attio, na empresa e no cargo certo. Segue no processo.</t-x></p></div>
+    <div class="row"><b><t-x>Precisa atualizar</t-x></b><p><t-x>A pessoa mudou de cargo ou saiu da empresa. A gente corrige o cadastro.</t-x></p></div>
+    <div class="row"><b><t-x>Está faltando</t-x></b><p><t-x>A pessoa decide mas não está no Attio. A gente cria o contato.</t-x></p></div>
+    <div class="row"><b><t-x>Fora do ICP</t-x></b><p><t-x>Não segue para vendas. A gente não apaga ninguém, só deixa claro para todo mundo que aquele contato não é para o BDR.</t-x></p></div>
+  </div>
+  <h3 class="t"><t-x>Inbound e outbound entram de jeitos diferentes</t-x></h3>
+  <div class="cards">
+    <div class="c sky"><b class="h">Inbound</b><p><t-x>Esse lead já passou por uma campanha e veio até a gente. Se a empresa e a pessoa têm fit ele vai direto para o BDR com o resumo pronto.</t-x></p><p><t-x>Se quem chegou foi um analista júnior de uma empresa ótima, ele continua recebendo conteúdo e a gente procura quem decide lá dentro.</t-x></p></div>
+    <div class="c peach"><b class="h">Outbound</b><p><t-x>A lista nasce dos clientes que mais dão certo com vocês, no Brasil e nos outros países. Olho quem ficou, quem usa muito e quem teve resultado. Depois procuro empresas parecidas.</t-x></p><p><t-x>Essa lista vai primeiro para marketing, que é quem sabe ensinar o lead sobre a Atom por email. Junto com isso a gente usa a pesquisa para mandar uma mensagem personalizada no LinkedIn. Vendas ajuda contando o que funciona com os melhores clientes. Se o lead engajar antes a gente adianta a passagem.</t-x></p></div>
+  </div>
+</div></section>
+
+<style>.msg{background:var(--card);border:1px solid var(--line);border-radius:20px 20px 20px 5px;padding:22px 24px;max-width:700px;margin-top:26px}.msg small{display:block;color:var(--soft);font-size:14px;margin-bottom:8px}</style>
+<section id="p2" class="sky"><div class="wrap">
+  <h2 class="mix"><b><t-x>2. Uma mensagem boa</t-x></b> <span><t-x>tem um motivo para chegar hoje.</t-x></span></h2>
+  <p class="sub"><t-x>Antes de escrever eu quero saber por que vale a pena falar com essa pessoa agora. Se eu não achar um motivo bom, prefiro falar do setor do que fingir que conheço ela.</t-x></p>
+  <div class="rows">
+    <div class="row"><b><t-x>Sobre a empresa</t-x></b><div><p><t-x>Site, LinkedIn e notícias recentes. Quero saber se ela está crescendo, se recebeu investimento, se abriu unidade nova e se está contratando para vendas ou atendimento.</t-x></p><p><t-x>Também olho como ela usa o WhatsApp e o que acontece depois que alguém clica no anúncio. Se o setor posta muito no Instagram, como as escolas, eu olho o perfil da empresa também.</t-x></p></div></div>
+    <div class="row"><b><t-x>Sobre a pessoa</t-x></b><div><p><t-x>LinkedIn e matérias. Quero saber se ela acabou de ser contratada ou promovida, há quanto tempo está lá e o que tem postado sobre o trabalho.</t-x></p><p><t-x>O Instagram pessoal eu deixo de fora.</t-x></p></div></div>
+    <div class="row"><b><t-x>Sobre a nossa história</t-x></b><p><t-x>O que já está no Attio. Se alguém da Atom já falou com essa empresa a gente precisa levar isso em conta.</t-x></p></div>
+    <div class="row"><b><t-x>Como isso vira texto</t-x></b><p><t-x>A Clay busca, o Claude resume e escreve a primeira versão. Todo dado fica salvo com a fonte e a data. O que não tiver fonte não entra na mensagem.</t-x></p></div>
+    <div class="row"><b><t-x>O que chega no Attio</t-x></b><p><t-x>Um resumo curto com os pontos da empresa, os sinais que a IA encontrou, com quem falar primeiro, o pitch e as mensagens prontas.</t-x></p></div>
+  </div>
+  <div class="msg"><small><t-x>Exemplo de primeira mensagem no LinkedIn, com empresa e pessoa fictícias</t-x></small><t-x>Oi, Marina, tudo bem? Vi que vocês abriram a quarta loja e estão contratando para o atendimento. Nessa fase é comum o lead que chega à noite ficar sem resposta. Isso acontece aí também?</t-x></div>
+  <h3 class="t"><t-x>Como os canais trabalham juntos</t-x></h3>
+  <div class="cards">
+    <div class="c" style="background:var(--card)"><b class="h">Email</b><p><t-x>É por onde marketing nutre. Começa ensinando sobre o problema e só depois propõe uma conversa.</t-x></p></div>
+    <div class="c" style="background:var(--card)"><b class="h">LinkedIn</b><p><t-x>A mensagem usa a pesquisa que já está pronta e sai antes de a conta chegar para o BDR, mas pela conta dele no LinkedIn. Assim quando ele ligar a pessoa já viu o nome dele. Nas empresas com prioridade A a IA também sugere um comentário em um post recente e o BDR revisa e publica.</t-x></p></div>
+    <div class="c" style="background:var(--card)"><b class="h">WhatsApp</b><p><t-x>Só entra quando o lead responde ou autoriza. Aí ele já conversa com a Atom.</t-x></p></div>
+  </div>
+</div></section>
+
+<style>
+.board{border-radius:24px;background:#1E2B4A;padding:30px 16px 0}.win{max-width:860px;margin:0 auto;background:#fff;color:#2A3348;border-radius:14px 14px 0 0;overflow:hidden}
+.bar{min-height:38px;background:#F3F1EC;display:flex;align-items:center;gap:6px;padding:0 14px;font-size:13px;color:#6d675b}.bar i{width:10px;height:10px;border-radius:50%;background:#DCD6CB}.bar span{margin-left:10px}
+.win .top{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:20px 22px 12px}.win .top b{font-size:22px;letter-spacing:-.03em;line-height:1.2}
+.f{display:grid;gap:2px;padding:12px 22px;border-top:1px solid #EDEFF4;font-size:15.5px}.f b{color:#5E6680;font-weight:600}
+@media(min-width:680px){.board{padding:40px 40px 0}.f{grid-template-columns:180px 1fr;gap:18px}}
+</style>
+<section id="p3"><div class="wrap">
+  <h2 class="mix"><b><t-x>3. O BDR abre a conta</t-x></b> <span><t-x>e já sabe o que fazer.</t-x></span></h2>
+  <p class="sub"><t-x>O BDR tem mais chance de fechar quando chega com contexto. Então ele não precisa mais pesquisar. Lê um resumo curto no Attio e começa a conversa.</t-x></p>
+  <div class="board"><div class="win">
+    <div class="bar"><i></i><i></i><i></i><span><t-x>Attio · ficha da conta</t-x></span></div>
+    <div class="top"><b><t-x>Grupo Exemplo Veículos</t-x></b><span class="pill"><t-x>Prioridade A</t-x></span></div>
+    <div class="f"><b><t-x>Por que ela é boa</t-x></b><span><t-x>Tem quatro lojas, faz anúncio que leva ao WhatsApp e usa HubSpot.</t-x></span></div>
+    <div class="f"><b><t-x>Por que falar agora</t-x></b><span><t-x>Abriu uma loja há dois meses e tem três vagas de atendimento.</t-x></span></div>
+    <div class="f"><b><t-x>Fale primeiro com</t-x></b><span><t-x>Marina, head de marketing. Ela não tem o maior cargo mas posta sobre geração de leads e já respondeu a nossa mensagem.</t-x></span></div>
+    <div class="f"><b><t-x>Quem mais importa</t-x></b><span><t-x>O diretor comercial decide e a analista de CRM pode abrir a porta.</t-x></span></div>
+    <div class="f"><b><t-x>Pitch sugerido</t-x></b><span><t-x>Responder todo lead na hora em todas as lojas sem precisar contratar no mesmo ritmo.</t-x></span></div>
+    <div class="f"><b><t-x>O que ela já recebeu</t-x></b><span><t-x>Três conteúdos por email e uma mensagem no LinkedIn. Respondeu a mensagem ontem.</t-x></span></div>
+    <div class="f"><b><t-x>Mensagens prontas</t-x></b><span><t-x>Abertura da ligação, resposta por email e o que dizer se ela já tiver um chatbot.</t-x></span></div>
+  </div></div>
+  <p class="note"><t-x>Empresa, pessoas e dados fictícios, só para mostrar o formato.</t-x></p>
+  <h3 class="t"><t-x>Quando a conta passa para o BDR</t-x></h3>
+  <div class="rows">
+    <div class="row"><b><t-x>No inbound</t-x></b><p><t-x>Passa na hora se a empresa e a pessoa tiverem fit. O lead já veio de uma campanha, então não precisa esperar mais nada.</t-x></p></div>
+    <div class="row"><b><t-x>No outbound</t-x></b><p><t-x>Passa depois que o lead recebeu os emails de marketing e a mensagem personalizada no LinkedIn. Alguns vão chegar mais frios e tudo bem, porque o trabalho do BDR é ligar e convencer. O que muda é que ele já sabe com quem falar e continua uma conversa que já começou.</t-x></p></div>
+    <div class="row"><b><t-x>Se o lead engajar antes</t-x></b><p><t-x>Se ele abrir a página de preço, pedir para testar ou responder um email ou uma mensagem ele pula o resto da nutrição e vai direto para o BDR.</t-x></p></div>
+    <div class="row"><b><t-x>Se não aceitar o convite</t-x></b><p><t-x>A gente espera uns 7 dias. Se a pessoa não aceitar no LinkedIn a conta segue para o BDR só com os emails e ele liga do mesmo jeito. O resumo avisa que ela ainda não viu a mensagem.</t-x></p></div>
+    <div class="row"><b><t-x>Se o BDR recusar</t-x></b><p><t-x>Ele escolhe a categoria e a subcategoria do motivo. É rápido para ele e ajuda muito a gente a melhorar.</t-x></p></div>
+  </div>
+  <h3 class="t"><t-x>O funil de negócios no Attio</t-x></h3>
+<p class="t"><t-x>Eu usaria a parte de negócios do Attio, que é o Deals. O negócio nasce quando o lead fica pronto para o BDR e é o mesmo negócio até o final. Assim dá para ver onde cada conta parou e quanto tempo ficou ali.</t-x></p>
+<style>.pipe{list-style:none;display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr))}.pipe li{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--card)}.pipe b{display:block;padding:11px 14px;font-size:16px;line-height:1.25}.pipe p{padding:11px 14px 15px;font-size:15px;line-height:1.45}@media(min-width:1000px){.pipe{grid-template-columns:repeat(5,1fr)}}</style>
+<ol class="pipe"><li><b class="peach"><t-x>1. Outbound novo</t-x></b><p><t-x>Lead que já passou pela nutrição de email e LinkedIn.</t-x></p></li><li><b class="peach"><t-x>2. Lead quente</t-x></b><p><t-x>Veio do inbound ou engajou muito. O BDR começa por aqui.</t-x></p></li><li><b class="peach"><t-x>3. Tentando contato</t-x></b><p><t-x>O BDR aceitou e já fez a primeira ligação ou mensagem.</t-x></p></li><li><b class="peach"><t-x>4. Em conversa</t-x></b><p><t-x>A pessoa respondeu ou atendeu a ligação.</t-x></p></li><li><b class="peach"><t-x>5. Reunião marcada</t-x></b><p><t-x>Tem dor, tem interesse e tem data.</t-x></p></li><li><b class="mint"><t-x>6. Reunião feita</t-x></b><p><t-x>Vendas assume o negócio com o resumo da conversa.</t-x></p></li><li><b class="mint"><t-x>7. Proposta</t-x></b><p><t-x>A proposta foi enviada e está em negociação.</t-x></p></li><li><b class="mint"><t-x>8. Contrato</t-x></b><p><t-x>O contrato foi enviado para assinar.</t-x></p></li><li><b class="sky"><t-x>9. Ganho</t-x></b><p><t-x>Implementação recebe o resumo da venda.</t-x></p></li><li><b class="lilac"><t-x>Perdido</t-x></b><p><t-x>Pode acontecer em qualquer etapa e sempre com motivo.</t-x></p></li></ol>
+<h3 class="t"><t-x>Todo lead perdido precisa ser bem categorizado</t-x></h3>
+<p class="t"><t-x>Isso vale para o lead que o BDR não aceitou, para quem não tem interesse e para quem não apareceu na reunião. O BDR escolhe uma categoria e uma subcategoria em uma lista pronta. É rápido de marcar e depois a gente consegue comparar e entender onde está perdendo. Se alguém esquecer a automação avisa.</t-x></p>
+<style>.why{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}.why .c>b.h{margin-bottom:14px}.why dl{display:grid;gap:11px}.why dt{font-weight:700;font-size:16px}.why dd{font-size:15.5px;line-height:1.45}.why .nx{border-top:1px solid color-mix(in srgb,var(--ink) 18%,transparent);margin-top:14px;padding-top:12px;font-size:15.5px}</style>
+<div class="why"><div class="c butter"><b class="h"><t-x>O BDR não aceitou</t-x></b><dl><div><dt><t-x>Empresa</t-x></dt><dd><t-x>Fora do ICP, já é cliente ou está duplicada</t-x></dd></div><div><dt><t-x>Pessoa</t-x></dt><dd><t-x>Saiu da empresa ou não decide</t-x></dd></div><div><dt><t-x>Dado</t-x></dt><dd><t-x>Telefone ou email errado</t-x></dd></div></dl><p class="nx"><t-x>Se for a pessoa ou o dado a gente corrige e tenta de novo. Se a empresa não tem fit volta para marketing. Se já é cliente ou está duplicada sai da fila.</t-x></p></div><div class="c peach"><b class="h"><t-x>Não tem dor ou interesse</t-x></b><dl><div><dt><t-x>Momento</t-x></dt><dd><t-x>Sem orçamento agora ou com outra prioridade</t-x></dd></div><div><dt><t-x>Solução</t-x></dt><dd><t-x>Já usa concorrente ou falta uma integração</t-x></dd></div><div><dt><t-x>Sem resposta</t-x></dt><dd><t-x>Nunca atendeu ou parou de responder</t-x></dd></div></dl><p class="nx"><t-x>Se for momento volta para nutrição com uma data para tentar de novo. O resto vai para perdido.</t-x></p></div><div class="c lilac"><b class="h"><t-x>A reunião não aconteceu</t-x></b><dl><div><dt><t-x>Remarcou</t-x></dt><dd><t-x>A pedido do lead ou da Atom</t-x></dd></div><div><dt>No-show</dt><dd><t-x>Não apareceu e avisou depois ou não respondeu mais</t-x></dd></div><div><dt><t-x>Cancelou</t-x></dt><dd><t-x>Mudou a prioridade, perdeu o interesse ou quem decide saiu</t-x></dd></div></dl><p class="nx"><t-x>Remarcou volta para reunião marcada. No-show ganha uma nova tentativa. Cancelou vai para nutrição ou perdido.</t-x></p></div></div>
+
+
+  <h3 class="t"><t-x>O contexto não pode se perder no caminho</t-x></h3>
+  <div class="cards">
+    <div class="c butter"><b class="h"><t-x>Do BDR para vendas</t-x></b><p><t-x>Vai um resumo com quem já falou, qual é a dor, quais foram as objeções e o que aconteceu nas ligações.</t-x></p></div>
+    <div class="c mint"><b class="h"><t-x>De vendas para implementação</t-x></b><p><t-x>Vai um resumo do que foi vendido, por que o cliente comprou e o que ele espera ganhar.</t-x></p></div>
+  </div>
+</div></section>
+
+<section id="mapa"><div class="wrap">
+  <h2 class="mix"><b><t-x>O caminho inteiro</t-x></b> <span><t-x>do contato no CRM até o cliente.</t-x></span></h2>
+  <p class="sub"><t-x>Aqui está tudo o que eu expliquei até agora em um desenho só. Cada etapa fica salva no Attio, então qualquer pessoa do time abre a conta e entende onde ela está.</t-x></p>
+  <style>
+.fw{width:min(100vw - 40px,1290px);margin-left:50%;transform:translateX(-50%);overflow-x:auto;border:1px solid var(--line);border-radius:22px;background:var(--card);padding:18px}.fl{position:relative;width:1240px;height:900px;margin:auto}.fl svg{position:absolute;inset:0;width:1240px;height:900px}
+.ln-bg{position:absolute;left:0;width:1240px;border:1px solid var(--line);border-radius:16px}.ll{position:absolute;left:0;width:104px;border-radius:16px;display:grid;align-content:center;text-align:center;gap:3px;padding:6px;font-size:13px;line-height:1.3}.ll b{font-size:16px;line-height:1.15}
+.bx{position:absolute;border-radius:14px;display:grid;align-content:center;text-align:center;gap:3px;padding:8px 10px;border:1px solid color-mix(in srgb,var(--ink) 18%,transparent)}.bx b,.dt b{font-size:15px;font-weight:700;line-height:1.18}.bx span{font-size:13px;line-height:1.3}
+.bx:has(em){padding-top:15px}.bx em{position:absolute;top:-13px;left:12px;background:#1E2B4A;color:#fff;font:700 13px/1 "Hanken Grotesk",sans-serif;padding:6px 11px;border-radius:99px}.bx.key{background:#1E2B4A;color:#fff}.bx.key em{background:var(--coral);color:#1E2B4A}.bx.no{background:var(--card);border:1.5px dashed var(--soft)}.bx.cor{background:var(--coral);color:#1E2B4A}
+.dt{position:absolute;display:grid;place-content:center;text-align:center}.di{fill:var(--lilac);stroke:var(--soft)}.ln{fill:none;stroke:var(--soft);stroke-width:1.7}.ln.co{stroke:var(--coral);stroke-width:2.4;stroke-dasharray:6 5}
+.lb{position:absolute;font-size:13px;font-weight:600;color:var(--soft);white-space:nowrap}.hint{display:none}@media(max-width:1300px){.hint{display:block}}
+</style>
+<div class="fw" tabindex="0"><div class="fl"><div class="ln-bg" style="top:0px;height:204px"></div><div class="ll butter" style="top:0px;height:204px"><b>Marketing</b><span><t-x>atrai e educa</t-x></span></div><div class="ln-bg" style="top:214px;height:246px"></div><div class="ll sky" style="top:214px;height:246px"><b>GTM Engineer</b><span><t-x>avalia e pesquisa</t-x></span></div><div class="ln-bg" style="top:478px;height:290px"></div><div class="ll peach" style="top:478px;height:290px"><b>BDR</b><span><t-x>liga e qualifica</t-x></span></div><div class="ln-bg" style="top:778px;height:122px"></div><div class="ll mint" style="top:778px;height:122px"><b><t-x>Vendas</t-x></b><span><t-x>fecha</t-x></span></div><svg aria-hidden="true"><defs><marker id="ma" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--soft)"/></marker><marker id="mc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--coral)"/></marker></defs><path class="di" d="M326.0 340L402 278.0L478.0 340L402 402.0Z"/><path class="di" d="M518.0 340L594 278.0L670.0 340L594 402.0Z"/><path class="di" d="M885.0 340L961 278.0L1037.0 340L961 402.0Z"/><path class="di" d="M304.0 574L376 514.0L448.0 574L376 634.0Z"/><path class="di" d="M674.0 574L756 512.0L838.0 574L756 636.0Z"/><path class="di" d="M1060.0 574L1131 514.0L1202.0 574L1131 634.0Z"/><path class="ln " d="M266 92L284 92Q294 92 294 102L294 330"/><path class="ln " d="M266 279L284 279Q294 279 294 289L294 330"/><path class="ln " d="M266 401L284 401Q294 401 294 391L294 350"/><path class="ln" d="M294 320V360"/><path class="ln " d="M294 340L324 340" marker-end="url(#ma)"/><path class="ln " d="M478 340L516 340" marker-end="url(#ma)"/><path class="ln " d="M670 340L710 340" marker-end="url(#ma)"/><path class="ln " d="M852 340L883 340" marker-end="url(#ma)"/><path class="ln " d="M1037 340L1078 340" marker-end="url(#ma)"/><path class="ln " d="M402 278L402 122" marker-end="url(#ma)"/><path class="ln " d="M594 278L594 122" marker-end="url(#ma)"/><path class="ln " d="M961 278L961 134" marker-end="url(#ma)"/><path class="ln " d="M1056 80L1144 80Q1154 80 1154 90L1154 282" marker-end="url(#ma)"/><path class="ln " d="M1154 396L1154 459Q1154 469 1144 469L206 469Q196 469 196 479L196 520" marker-end="url(#ma)"/><path class="ln " d="M266 574L302 574" marker-end="url(#ma)"/><path class="ln " d="M448 574L488 574" marker-end="url(#ma)"/><path class="ln " d="M636 574L672 574" marker-end="url(#ma)"/><path class="ln " d="M838 574L878 574" marker-end="url(#ma)"/><path class="ln " d="M1022 574L1058 574" marker-end="url(#ma)"/><path class="ln " d="M376 634L376 672" marker-end="url(#ma)"/><path class="ln " d="M756 636L756 672" marker-end="url(#ma)"/><path class="ln " d="M1131 634L1131 672" marker-end="url(#ma)"/><path class="ln " d="M1046 711L961 711Q951 711 951 701L951 628" marker-end="url(#ma)"/><path class="ln " d="M1202 574L1212 574Q1222 574 1222 584L1222 830Q1222 840 1212 840L1172 840" marker-end="url(#ma)"/><path class="ln " d="M880 840L810 840" marker-end="url(#ma)"/><path class="ln " d="M498 840L428 840" marker-end="url(#ma)"/><path class="ln co" d="M126 840L121 840Q111 840 111 830L111 289Q111 279 121 279L125 279" marker-end="url(#mc)"/></svg><div class="bx butter" style="left:126px;top:38px;width:140px;height:108px"><em>Lead</em><b>Inbound</b><span><t-x>Campanhas, site e indicação</t-x></span></div><div class="bx no" style="left:326px;top:34px;width:344px;height:86px"><b><t-x>Continua com marketing</t-x></b><span><t-x>Recebe conteúdo por email e volta quando mostrar interesse</t-x></span></div><div class="bx butter" style="left:866px;top:28px;width:190px;height:104px"><b><t-x>Nutrição do outbound</t-x></b><span><t-x>Emails de marketing e mensagem personalizada no LinkedIn</t-x></span></div><div class="bx sky" style="left:126px;top:228px;width:140px;height:102px"><em>Lead</em><b>Outbound</b><span><t-x>Parecidas com os melhores clientes</t-x></span></div><div class="bx sky" style="left:126px;top:356px;width:140px;height:92px"><em>Lead</em><b><t-x>Base do Attio</t-x></b><span><t-x>Quem já está no CRM</t-x></span></div><div class="dt" style="left:348.0px;top:278.0px;width:108px;height:124px"><b><t-x>Empresa tem fit?</t-x></b></div><div class="dt" style="left:540.0px;top:278.0px;width:108px;height:124px"><b><t-x>Pessoa certa?</t-x></b></div><div class="bx sky" style="left:712px;top:278px;width:140px;height:124px"><b><t-x>Pesquisa</t-x></b><span><t-x>Site, notícias, LinkedIn e histórico viram um resumo</t-x></span></div><div class="dt" style="left:907.0px;top:278.0px;width:108px;height:124px"><b><t-x>Já veio do inbound?</t-x></b></div><div class="bx key" style="left:1080px;top:284px;width:148px;height:112px"><em>MQL</em><b><t-x>Pronto para o BDR</t-x></b><span><t-x>Cria o negócio no Attio</t-x></span></div><div class="bx peach" style="left:126px;top:522px;width:140px;height:104px"><b><t-x>Fila do BDR</t-x></b><span><t-x>Prioridade A, B ou C com resumo</t-x></span></div><div class="dt" style="left:326.0px;top:514.0px;width:100px;height:120px"><b><t-x>BDR aceita?</t-x></b></div><div class="bx peach" style="left:490px;top:522px;width:146px;height:104px"><em>SAL</em><b><t-x>Primeiro contato</t-x></b><span><t-x>Liga e continua a conversa com contexto</t-x></span></div><div class="dt" style="left:696.0px;top:512.0px;width:120px;height:124px"><b><t-x>Tem dor e interesse?</t-x></b></div><div class="bx peach" style="left:880px;top:522px;width:142px;height:104px"><em>SQL</em><b><t-x>Reunião marcada</t-x></b><span><t-x>Dor e objeção anotadas</t-x></span></div><div class="dt" style="left:1082.0px;top:514.0px;width:98px;height:120px"><b><t-x>Aconteceu?</t-x></b></div><div class="bx no" style="left:291px;top:674px;width:170px;height:74px"><b><t-x>Motivo obrigatório</t-x></b><span><t-x>Corrige ou volta para marketing</t-x></span></div><div class="bx no" style="left:671px;top:674px;width:170px;height:74px"><b><t-x>Motivo obrigatório</t-x></b><span><t-x>Nutrição ou perdido</t-x></span></div><div class="bx no" style="left:1046px;top:674px;width:156px;height:74px"><b><t-x>Motivo obrigatório</t-x></b><span><t-x>Remarca ou perdido</t-x></span></div><div class="bx mint" style="left:880px;top:802px;width:290px;height:76px"><b><t-x>Oportunidade</t-x></b><span><t-x>Vendas recebe o resumo da conversa</t-x></span></div><div class="bx mint" style="left:498px;top:802px;width:310px;height:76px"><b><t-x>Cliente</t-x></b><span><t-x>Implementação recebe o resumo da venda</t-x></span></div><div class="bx cor" style="left:126px;top:802px;width:300px;height:76px"><b><t-x>Relatório da semana</t-x></b><span><t-x>O time vê o que funcionou e ajusta a lista</t-x></span></div><span class="lb" style="left:486px;top:314px"><t-x>sim</t-x></span><span class="lb" style="left:679px;top:314px"><t-x>sim</t-x></span><span class="lb" style="left:1046px;top:314px"><t-x>sim</t-x></span><span class="lb" style="left:410px;top:206px"><t-x>não</t-x></span><span class="lb" style="left:602px;top:206px"><t-x>não</t-x></span><span class="lb" style="left:969px;top:206px"><t-x>não</t-x></span><span class="lb" style="left:1070px;top:56px"><t-x>nutrido ou engajou</t-x></span><span class="lb" style="left:457px;top:548px"><t-x>sim</t-x></span><span class="lb" style="left:847px;top:548px"><t-x>sim</t-x></span><span class="lb" style="left:384px;top:642px"><t-x>não</t-x></span><span class="lb" style="left:764px;top:643px"><t-x>não</t-x></span><span class="lb" style="left:1139px;top:642px"><t-x>não</t-x></span><span class="lb" style="left:1190px;top:752px"><t-x>sim</t-x></span><span class="lb" style="left:966px;top:684px"><t-x>remarcou</t-x></span></div></div>
+<p class="note hint"><t-x>Arraste para o lado para ver o fluxo inteiro.</t-x></p>
+<h3 class="t"><t-x>O que cada nome quer dizer</t-x></h3>
+<div class="cards" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr))">
+<div class="c butter"><b class="h">Lead</b><p><t-x>Entrou na base mas ainda não foi avaliado ou está recebendo conteúdo de marketing.</t-x></p></div>
+<div class="c sky"><b class="h">MQL</b><p><t-x>A empresa tem fit, a pessoa é a certa e ela já conhece um pouco a Atom. Está pronto para o BDR.</t-x></p></div>
+<div class="c peach"><b class="h">SAL</b><p><t-x>O BDR olhou a conta, aceitou e já fez o primeiro contato.</t-x></p></div>
+<div class="c lilac"><b class="h">SQL</b><p><t-x>O BDR conversou, confirmou que existe dor e interesse e marcou a reunião.</t-x></p></div>
+<div class="c mint"><b class="h"><t-x>Oportunidade</t-x></b><p><t-x>A reunião aconteceu e vendas assume a conta com todo o contexto.</t-x></p></div>
+</div>
+
+</div></section>
+
+<style>.dec{display:inline-block;font-size:14px;font-weight:600;border-radius:99px;padding:3px 11px;background:var(--mint);margin-top:6px}.dec.x{background:var(--tag);color:#1E2B4A}</style>
+<section id="p4" class="peach"><div class="wrap">
+  <h2 class="mix"><b><t-x>4. Eu mudaria pouco no stack</t-x></b> <span><t-x>e colocaria a Atom dentro dele.</t-x></span></h2>
+  <p class="sub"><t-x>Para mim o maior problema hoje é a qualificação. Então eu só trocaria a ferramenta que não deixa o Attio ter a história completa do lead.</t-x></p>
+  <div class="rows">
+    <div class="row"><div><b>Attio</b><br><span class="dec"><t-x>Fica</t-x></span></div><p><t-x>Tudo fica salvo aqui. A avaliação, a prioridade, o resumo e as respostas. O funil fica no Deals com os motivos.</t-x></p></div>
+    <div class="row"><div><b>Clay</b><br><span class="dec"><t-x>Fica</t-x></span></div><p><t-x>Já está enraizada no time e conecta direto com o Attio. Busca os dados da empresa, das pessoas e do site.</t-x></p></div>
+    <div class="row"><div><b>Apollo</b><br><span class="dec"><t-x>Fica por enquanto</t-x></span></div><p><t-x>Traz contatos e envia os emails. Depois do teste eu olharia quantos emails chegam de verdade na caixa de entrada para decidir se continua.</t-x></p></div>
+    <div class="row"><div><b>Waalaxy</b><br><span class="dec x"><t-x>Troco pelo HeyReach</t-x></span></div><div><p><t-x>A integração direta do Waalaxy é com HubSpot e Pipedrive. Para a resposta do LinkedIn chegar no Attio alguém teria que criar e cuidar dessa conexão.</t-x></p><p><t-x>O HeyReach tem um app no Attio que salva a conversa na ficha da pessoa e coloca o contato na campanha a partir de um fluxo do próprio Attio. Como o app é feito pela comunidade eu testaria com poucas contas antes de migrar.</t-x></p></div></div>
+    <div class="row"><div><b>Atom</b><br><span class="dec x"><t-x>Entra</t-x></span></div><p><t-x>Atende e qualifica o inbound no WhatsApp e retoma quem já autorizou e parou de responder. O lead testa o produto antes da primeira reunião e vocês mostram o próprio processo como exemplo. O site de vocês coloca o Attio entre as integrações e a central de ajuda fala da API, então dá para ligar os dois.</t-x></p></div>
+    <div class="row"><div><b><t-x>Claude e n8n</t-x></b><br><span class="dec x"><t-x>Entram</t-x></span></div><p><t-x>Com o Claude Code eu construo, testo e documento. No dia a dia a API da Anthropic lê, avalia e resume cada lead. O n8n só avisa quando algo muda no Attio e chama o próximo passo.</t-x></p></div>
+  </div>
+  <h3 class="t"><t-x>Por que eu construiria no Claude Code</t-x></h3><p class="t"><t-x>Daria para montar tudo direto na Clay e no n8n. No começo funciona, mas com o tempo as regras ficam espalhadas em vários fluxos e quando o ICP muda alguém precisa lembrar de corrigir um por um.</t-x></p><p class="t"><t-x>Por isso eu começaria por um repositório com o contexto da Atom. É ali que fica escrito para quem vocês vendem, como falam e o que já aprenderam. O Claude Code lê isso antes de construir qualquer coisa e as automações usam as mesmas regras no dia a dia.</t-x></p><div class="board" style="margin-top:24px"><div class="win"><div class="bar"><i></i><i></i><i></i><span><t-x>gtm-atom</t-x></span></div><div class="top"><b><t-x>Como eu organizaria o repositório</t-x></b></div><div class="f"><b><t-x>Contexto</t-x></b><span><t-x>ICP, cargos, setores, concorrentes, objeções, tom de voz e o que os melhores clientes têm em comum.</t-x></span></div><div class="f"><b><t-x>Habilidades</t-x></b><span><t-x>O passo a passo que a IA segue para avaliar a empresa, conferir a pessoa, montar o resumo e escrever a mensagem.</t-x></span></div><div class="f"><b><t-x>Automações</t-x></b><span><t-x>O que cada uma faz, qual é o gatilho e qual é o limite de gasto.</t-x></span></div><div class="f"><b><t-x>Testes</t-x></b><span><t-x>As contas que o time já avaliou na mão. Toda regra nova passa por elas antes de ir para o ar.</t-x></span></div><div class="f"><b><t-x>Decisões</t-x></b><span><t-x>O que mudou, quando mudou e por quê.</t-x></span></div></div></div><h3 class="t"><t-x>O que vocês ganham com isso</t-x></h3><div class="cards"><div class="c" style="background:var(--card)"><b class="h"><t-x>A IA fala como a Atom</t-x></b><p><t-x>Com o contexto certo ela sabe o que é um bom cliente para vocês. Sem isso ela escreve a mesma mensagem que escreveria para qualquer empresa.</t-x></p></div><div class="c" style="background:var(--card)"><b class="h"><t-x>Mudar fica fácil</t-x></b><p><t-x>Mudou o ICP? A gente altera em um lugar só e todas as automações usam a regra nova. Se piorar dá para voltar para a versão anterior.</t-x></p></div><div class="c" style="background:var(--card)"><b class="h"><t-x>O conhecimento fica na empresa</t-x></b><p><t-x>Se eu sair de férias outra pessoa abre o repositório, entende o que foi feito e continua.</t-x></p></div><div class="c" style="background:var(--card)"><b class="h"><t-x>O próximo projeto sai mais rápido</t-x></b><p><t-x>O contexto já está pronto para uma proposta, um onboarding ou um país novo. A gente não começa do zero de novo.</t-x></p></div></div>
+  <style>.aut{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden}.aut .hd{display:none}.au{padding:18px 20px;display:grid;gap:10px;border-top:1px solid var(--line)}.au:first-of-type{border-top:0}.au b{font-size:17px;line-height:1.25}.au p{font-size:15.5px;line-height:1.45}.au small{color:var(--soft);font-size:13.5px;font-weight:600}
+@media(min-width:900px){.aut .hd,.au{display:grid;grid-template-columns:1.05fr 1.25fr 1.25fr 1.35fr;gap:22px;padding:16px 24px}.aut .hd{font-size:14px;font-weight:600;color:var(--soft)}.au small{display:none}}</style><h3 class="t"><t-x>Onde cada automação roda</t-x></h3><p class="t"><t-x>Cada automação faz uma coisa só. Assim quando algo quebra a gente sabe onde foi e o resto continua rodando.</t-x></p><div class="aut"><div class="hd"><span><t-x>Automação</t-x></span><span><t-x>Gatilho</t-x></span><span><t-x>Onde roda</t-x></span><span><t-x>O que eu espero</t-x></span></div><div class="au"><b><t-x>Avaliar a empresa</t-x></b><div><small><t-x>Gatilho</t-x></small><p><t-x>Empresa nova no Attio ou 90 dias sem avaliar</t-x></p></div><div><small><t-x>Onde roda</t-x></small><p><t-x>O Attio avisa o n8n, a Clay busca os dados e o Claude avalia</t-x></p></div><div><small><t-x>O que eu espero</t-x></small><p><t-x>Pontos e prioridade no Attio com o motivo e a fonte</t-x></p></div></div><div class="au"><b><t-x>Conferir as pessoas</t-x></b><div><small><t-x>Gatilho</t-x></small><p><t-x>A empresa fez 30 pontos ou mais</t-x></p></div><div><small><t-x>Onde roda</t-x></small><p><t-x>n8n, Clay e Claude</t-x></p></div><div><small><t-x>O que eu espero</t-x></small><p><t-x>Status de cada contato e com quem falar primeiro</t-x></p></div></div><div class="au"><b><t-x>Nutrir por email</t-x></b><div><small><t-x>Gatilho</t-x></small><p><t-x>Marketing aprova a lista</t-x></p></div><div><small><t-x>Onde roda</t-x></small><p>Apollo</p></div><div><small><t-x>O que eu espero</t-x></small><p><t-x>Quem respondeu ou engajou aparece no Attio</t-x></p></div></div><div class="au"><b><t-x>Mensagem no LinkedIn</t-x></b><div><small><t-x>Gatilho</t-x></small><p><t-x>A pesquisa está pronta e o texto foi revisado</t-x></p></div><div><small><t-x>Onde roda</t-x></small><p><t-x>HeyReach na conta do BDR</t-x></p></div><div><small><t-x>O que eu espero</t-x></small><p><t-x>Mensagem enviada e conversa salva na ficha da pessoa</t-x></p></div></div><div class="au"><b><t-x>Entregar para o BDR</t-x></b><div><small><t-x>Gatilho</t-x></small><p><t-x>Inbound com fit, nutrição concluída ou engajamento forte</t-x></p></div><div><small><t-x>Onde roda</t-x></small><p><t-x>O n8n chama o Claude e grava no Attio</t-x></p></div><div><small><t-x>O que eu espero</t-x></small><p><t-x>Negócio criado, resumo pronto e aviso para o BDR</t-x></p></div></div><div class="au"><b><t-x>Conversa no WhatsApp</t-x></b><div><small><t-x>Gatilho</t-x></small><p><t-x>O lead chama ou autoriza</t-x></p></div><div><small><t-x>Onde roda</t-x></small><p>Atom</p></div><div><small><t-x>O que eu espero</t-x></small><p><t-x>Lead atendido na hora e resumo salvo no Attio</t-x></p></div></div><div class="au"><b><t-x>Separar as respostas</t-x></b><div><small><t-x>Gatilho</t-x></small><p><t-x>Chegou uma resposta em qualquer canal</t-x></p></div><div><small><t-x>Onde roda</t-x></small><p><t-x>n8n e Claude</t-x></p></div><div><small><t-x>O que eu espero</t-x></small><p><t-x>Os outros envios param e o BDR recebe o aviso com uma sugestão de resposta</t-x></p></div></div><div class="au"><b><t-x>Conferir tudo</t-x></b><div><small><t-x>Gatilho</t-x></small><p><t-x>Todo dia</t-x></p></div><div><small><t-x>Onde roda</t-x></small><p>n8n</p></div><div><small><t-x>O que eu espero</t-x></small><p><t-x>Aviso para o time se algo falhou, se tem contato repetido ou se o gasto subiu</t-x></p></div></div><div class="au"><b><t-x>Relatório da semana</t-x></b><div><small><t-x>Gatilho</t-x></small><p><t-x>Toda segunda de manhã</t-x></p></div><div><small><t-x>Onde roda</t-x></small><p><t-x>O n8n lê o Deals e o Claude resume</t-x></p></div><div><small><t-x>O que eu espero</t-x></small><p><t-x>O time decide o que mudar</t-x></p></div></div></div><h3 class="t"><t-x>E se alguma coisa falhar?</t-x></h3><div class="rows"><div class="row"><b><t-x>Uma ferramenta caiu</t-x></b><p><t-x>O n8n tenta mais três vezes com um intervalo maior a cada vez. Se continuar com erro vai para uma lista de pendências e alguém do time recebe o aviso.</t-x></p></div><div class="row"><b><t-x>O gatilho disparou duas vezes</t-x></b><p><t-x>Cada passo tem um código com a conta e a etapa. Se já rodou não roda de novo. Assim ninguém recebe a mesma mensagem duas vezes.</t-x></p></div><div class="row"><b><t-x>A IA respondeu errado</t-x></b><p><t-x>Antes de gravar no Attio o sistema confere se tem pontos, motivo e fonte. Se faltar alguma coisa fica marcado para revisar e não chega no BDR como certo.</t-x></p></div><div class="row"><b><t-x>Alguém corrigiu na mão</t-x></b><p><t-x>O que uma pessoa mudou vale mais do que a IA. A automação não escreve por cima e só sugere a mudança.</t-x></p></div><div class="row"><b><t-x>A pesquisa parou</t-x></b><p><t-x>Inbound não espera. O lead vai para o BDR com o que a gente já tem e um aviso de que o resumo está incompleto.</t-x></p></div><div class="row"><b><t-x>Precisa parar tudo</t-x></b><p><t-x>Um botão só pausa todos os envios. A pesquisa e o registro no Attio continuam.</t-x></p></div></div><h3 class="t"><t-x>Como eu controlaria o custo</t-x></h3><div class="cards"><div class="c" style="background:var(--card)"><b class="h"><t-x>O barato primeiro</t-x></b><p><t-x>Começo pelo que já está no Attio e pelo site. Só uso crédito da Clay no que faltar e só pesquiso pessoas quando a empresa tem fit.</t-x></p></div><div class="c" style="background:var(--card)"><b class="h"><t-x>Não pagar duas vezes</t-x></b><p><t-x>Toda pesquisa fica salva com a data. Só refaço depois de 90 dias ou se aparecer um sinal novo.</t-x></p></div><div class="c" style="background:var(--card)"><b class="h"><t-x>O modelo certo para cada tarefa</t-x></b><p><t-x>Um modelo menor do Claude separa respostas e confere cadastro. O maior fica para o resumo e a mensagem das contas A.</t-x></p></div><div class="c" style="background:var(--card)"><b class="h"><t-x>Limite por mês</t-x></b><p><t-x>Cada ferramenta tem um limite. Em 80% o time recebe um aviso e em 100% a pesquisa de outbound é pausada. O inbound tem uma reserva separada.</t-x></p></div></div><p class="t" style="margin-top:20px"><t-x>Cada avaliação também grava a empresa, a ferramenta e o valor gasto. Com isso dá para ver o custo por empresa, por contato, por reunião e por cliente e fica bem mais fácil calcular o CAC. O teste com 50 empresas já mostra quanto custaria rodar a base inteira antes de a gente gastar.</t-x></p><h3 class="t"><t-x>Como eu evitaria bloqueio</t-x></h3><p class="t"><t-x>Perder um domínio, um número ou uma conta de LinkedIn custa mais caro do que mandar menos mensagem. Por isso eu começaria devagar em todos os canais.</t-x></p><div class="cards"><div class="c" style="background:var(--card)"><b class="h">Email</b><p><t-x>Uso um domínio separado para outbound, assim o email principal da Atom fica mais protegido. Configuro SPF, DKIM e DMARC, valido os endereços antes de enviar e aumento o volume aos poucos.</t-x></p><p><t-x>O Google recomenda ficar abaixo de 0,1% de reclamação de spam e nunca chegar em 0,3%. Eu pausaria a campanha já em 0,1%.</t-x></p></div><div class="c" style="background:var(--card)"><b class="h">LinkedIn</b><p><t-x>O LinkedIn não permite ferramentas que automatizam ações. Isso vale para o Waalaxy e para o HeyReach, então o risco diminui mas nunca é zero.</t-x></p><p><t-x>Eu começaria com uns 10 convites por dia por BDR e pelas contas A. No começo uma pessoa revisa todas as mensagens. Se aparecer qualquer aviso a gente pausa a ferramenta e ele segue na mão, por ligação e por email.</t-x></p></div><div class="c" style="background:var(--card)"><b class="h">WhatsApp</b><p><t-x>Só recebe quem chamou ou autorizou, sempre pela API oficial. Campanha e atendimento ficam em números diferentes para um não derrubar o outro.</t-x></p><p><t-x>A Meta pausa o modelo de mensagem que recebe muita reclamação e na terceira vez desativa. Eu acompanharia a qualidade todo dia e trocaria o texto antes disso.</t-x></p></div></div><p class="t" style="margin-top:20px"><t-x>E tem uma regra que vale para todos. Se a pessoa pediu para parar em um canal ela para de receber em todos. Isso fica em um campo no Attio e toda automação confere esse campo antes de enviar.</t-x></p>
+  <h3 class="t"><t-x>Como eu colocaria isso para rodar</t-x></h3>
+  <p class="t"><t-x>Eu não começaria automatizando tudo. Primeiro a gente testa a mensagem e vê o que funciona. Aí aos poucos vai automatizando.</t-x></p>
+  <div class="rows">
+    <div class="row"><b><t-x>Até o dia 30: testar</t-x></b><p><t-x>Escrevo o contexto com o time e preparo o domínio de email. Escolho um setor e umas 50 empresas, avalio na mão e comparo com a IA. O BDR começa pelo inbound, que já chega mais quente. As primeiras mensagens do LinkedIn saem para as contas A e, quando o domínio estiver pronto, marketing começa os emails. A gente revisa tudo antes de enviar.</t-x></p></div>
+    <div class="row"><b><t-x>Até o dia 45: ajustar</t-x></b><p><t-x>Corrijo o que o BDR recusou, documento tudo e levo para o resto da base do Brasil. Aqui o BDR já começa a receber os leads de outbound que foram nutridos.</t-x></p></div>
+    <div class="row"><b><t-x>Até o dia 60: escalar</t-x></b><p><t-x>A Atom assume o primeiro atendimento e a retomada dos leads. Idioma, cargos e fontes viram configuração e outro país consegue usar sem refazer tudo.</t-x></p></div>
+  </div>
+</div></section>
+
+<section id="p5"><div class="wrap">
+  <h2 class="mix"><b><t-x>5. O sistema aprende</t-x></b> <span><t-x>e o time decide.</t-x></span></h2>
+  <p class="sub"><t-x>A IA ajuda a mostrar o caminho mas não toma a decisão. Toda segunda o time recebe um relatório com o que funcionou, o que não funcionou e o que vale mudar.</t-x></p>
+  <div class="board"><div class="win">
+    <div class="bar"><i></i><i></i><i></i><span><t-x>Relatório da semana</t-x></span></div>
+    <div class="top"><b><t-x>O que a gente aprendeu essa semana</t-x></b></div>
+    <div class="f"><b><t-x>O que funcionou</t-x></b><span><t-x>Concessionárias que abriram loja há pouco tempo aceitaram mais reuniões.</t-x></span></div>
+    <div class="f"><b><t-x>O que não funcionou</t-x></b><span><t-x>O BDR recusou várias contas porque o contato já tinha saído da empresa.</t-x></span></div>
+    <div class="f"><b><t-x>O que mais ouvimos</t-x></b><span><t-x>“O lead chega à noite e ninguém responde.”</t-x></span></div>
+    <div class="f"><b><t-x>O que mudar no pitch</t-x></b><span><t-x>Começar pelo atendimento fora do horário e deixar a integração com o CRM para depois.</t-x></span></div>
+    <div class="f"><b><t-x>Sugestão da IA</t-x></b><span><t-x>Conferir o cargo de novo um dia antes de passar para o BDR. O time decide se muda.</t-x></span></div>
+  </div></div>
+  <p class="note"><t-x>Exemplo fictício do relatório.</t-x></p>
+  <h3 class="t"><t-x>De onde vem esse aprendizado</t-x></h3>
+  <div class="cards">
+    <div class="c butter"><b class="h"><t-x>As recusas toda semana</t-x></b><p><t-x>Olho o que o BDR recusou e por quê. Isso mostra que tipo de empresa e de contato a gente deve parar de buscar.</t-x></p></div>
+    <div class="c peach"><b class="h"><t-x>As reuniões todo mês</t-x></b><p><t-x>Olho o que fez o lead aceitar a conversa. Pode ter sido a mensagem, a ligação ou uma dor que apareceu.</t-x></p></div>
+    <div class="c sky"><b class="h"><t-x>Os contratos a cada trimestre</t-x></b><p><t-x>Olho quem comprou, quem não comprou e o que mudar no pitch. Marketing recebe esse retorno também.</t-x></p></div>
+    <div class="c mint"><b class="h"><t-x>Os clientes que ficaram</t-x></b><p><t-x>Se um cliente está tendo um resultado bom eu levo esse exemplo para uma empresa do mesmo perfil. Isso ajuda muito na hora da venda.</t-x></p></div>
+  </div>
+  <h3 class="t"><t-x>Como a gente sabe se deu certo</t-x></h3>
+  <p class="t"><t-x>Eu não colocaria um número agora porque não sei como está hoje. Nas duas primeiras semanas eu mediria o ponto de partida e depois olharia quatro coisas:</t-x></p>
+  <div class="cards">
+    <div class="c butter"><b class="h"><t-x>Tempo do BDR</t-x></b><p><t-x>Quanto tempo ele deixa de gastar com pesquisa.</t-x></p></div>
+    <div class="c peach"><b class="h"><t-x>Leads tratados</t-x></b><p><t-x>Quantos leads cada BDR consegue trabalhar por semana.</t-x></p></div>
+    <div class="c sky"><b class="h"><t-x>Conversão com quem tem fit</t-x></b><p><t-x>Quantas contas A e B viram reunião e depois cliente.</t-x></p></div>
+    <div class="c mint"><b class="h"><t-x>Opinião do time</t-x></b><p><t-x>Se o BDR confia na lista e se o resumo ajuda na ligação.</t-x></p></div>
+  </div>
+</div></section>
+
+<section id="alem" class="lilac"><div class="wrap">
+  <h2 class="mix"><b><t-x>O que o desafio não pergunta</t-x></b> <span><t-x>mas eu olharia também.</t-x></span></h2>
+  <p class="sub"><t-x>Limpar o CRM resolve o problema de hoje. Eu também olharia esses pontos para ele não voltar daqui a seis meses.</t-x></p>
+  <div class="rows">
+    <div class="row"><b><t-x>Por onde o contato ruim entra?</t-x></b><p><t-x>Se a gente só limpar, o Attio vai encher de novo. Eu tentaria entender de onde vêm os contatos ruins e colocaria a avaliação logo na entrada.</t-x></p></div>
+    <div class="row"><b><t-x>O que já tem valor no CRM?</t-x></b><p><t-x>No meio desses contatos deve ter empresa boa que já conversou com vocês e parou. Eu voltaria nessas antes de comprar lista nova. Começaria por quem não fechou só porque não era a hora.</t-x></p></div>
+    <div class="row"><b><t-x>Quem já usou e mudou de empresa?</t-x></b><p><t-x>Uma pessoa que gostou da Atom e foi para outra empresa é uma das melhores portas de entrada. Dá para receber um aviso quando isso acontece.</t-x></p></div>
+    <div class="row"><b><t-x>Quantas pessoas da Atom falam com a mesma conta?</t-x></b><p><t-x>Não dá para quatro pessoas da mesma empresa receberem a mesma mensagem no mesmo dia. Cada conta teria um dono e uma ordem de quem a gente chama.</t-x></p></div>
+    <div class="row"><b><t-x>O BDR confia na lista?</t-x></b><p><t-x>Se ele não confiar vai pesquisar tudo de novo. Por isso a ficha mostra o motivo e a fonte. O primeiro número que eu acompanharia é quantas contas ele aceita.</t-x></p></div>
+  </div>
+</div></section>
+
+<style>.end{border-radius:24px;background:#1E2B4A;color:#FFF8EE;padding:36px 28px;display:grid;gap:26px}.end h2{margin:0 0 12px;font-size:clamp(28px,3.8vw,42px)}.end p{color:#DDE3EF;max-width:64ch}.nums{display:flex;flex-wrap:wrap;gap:20px 44px}.nums div{max-width:220px}.nums b{display:block;font-size:56px;font-weight:700;letter-spacing:-.05em;line-height:1}.nums span{color:#C9D1E4;font-size:15.5px}@media(min-width:880px){.end{grid-template-columns:3fr 2fr;padding:46px 44px;align-items:center}}footer{padding:30px 0 44px;font-size:14.5px;color:var(--soft)}</style>
+<section><div class="wrap">
+  <div class="end">
+    <div><h2 class="mix"><b><t-x>Eu já fiz algo parecido.</t-x></b></h2><p><t-x>Numa edtech B2B eu montei com um analista do meu time um fluxo que pesquisava o site e o Instagram das escolas, que é onde elas mais postam, e juntava com o histórico do CRM. O SDR recebia um resumo com frases prontas. Antes ele fazia toda essa pesquisa na mão.</t-x></p></div>
+    <div class="nums"><div><b>+70%</b><span><t-x>de leads que o time conseguia atender</t-x></span></div><div><b>+60%</b><span><t-x>de reuniões marcadas</t-x></span></div></div>
+  </div>
+  <h3 class="t"><t-x>O que eu assumi e confirmaria com vocês</t-x></h3>
+  <div class="rows">
+    <div class="row"><b><t-x>Qualificação</t-x></b><p><t-x>Eu assumi que hoje não existe um padrão para avaliar empresa e contato.</t-x></p></div>
+    <div class="row"><b><t-x>ICP</t-x></b><p><t-x>É uma hipótese minha com o que achei de público. Eu validaria com os clientes que vocês já têm.</t-x></p></div>
+    <div class="row"><b><t-x>Volume, plano e orçamento</t-x></b><p><t-x>Não sei o tamanho da base nem o plano de cada ferramenta. Por isso usei só o que já vem no Attio, que são campos, listas e Deals.</t-x></p></div>
+    <div class="row"><b><t-x>Dados pessoais</t-x></b><p><t-x>Eu usaria só dado público e de trabalho e o uso segue a LGPD. Nos outros países eu confirmaria a regra local com vocês antes de começar.</t-x></p></div>
+  </div>
+</div></section>
+</main>
+<footer><div class="wrap"><t-x>Léo Ippolito · Dezembro de 2026</t-x></div></footer>
+<script>{
+const on=[23,47,61,86];
+document.getElementById('dots').innerHTML=Array.from({length:100},(_,i)=>`<i${on.includes(i)?' class="on"':''}></i>`).join('');
+const D={"en": ["1. Qualify",
+"2. Personalize",
+"3. Handoff",
+"Map",
+"4. Stack",
+"5. Improve",
+"Beyond the brief",
+"Portfolio",
+"GTM Engineer challenge · Atom · December 2026",
+"The BDR only talks to people who matter",
+"and already knows what to say.",
+"Here is how I would go from today's CRM, full of contacts that don't matter, to a BDR who opens an account and can start working it right away.",
+"A company with 100 contacts where only 4 matter.",
+"Today the BDR looks for those 4 by hand. The numbers are just an example.",
+"In 30 seconds",
+"You already have contacts. What's missing is knowing who to talk to first.",
+"The problem:",
+"the BDR gets a pile of contacts without knowing who is good and who comes first. And campaigns end up going to people who will never buy.",
+"What I would do:",
+"look at the company first and then the person. I only spend time and money on research and messages for those who pass both.",
+"Where Atom comes in:",
+"we use Atom itself to answer, qualify and re-engage leads. That way whoever arrives already sees the product working.",
+"1. The company first.",
+"Then the person.",
+"It makes no sense to research 100 people at a company that won't buy. So I only look at contacts after the company passes.",
+"What I look at in the company",
+"A CRM that connects with Atom",
+"HubSpot, Salesforce or Zoho, for example. We can find out from the website, open jobs and Clay's technology data. This gives points but doesn't rule anyone out.",
+"Real sales through WhatsApp",
+"This is where Atom makes a difference. We can tell from the WhatsApp button on the site, ads that lead to a chat, the number of locations and open jobs for SDRs or customer service.",
+"Money to invest",
+"I look at estimated revenue, the value of each sale and any recent investment or expansion. If the company is growing it will need to serve more people.",
+"How a company becomes A, B or C",
+"Each company adds up to 100 points. With 30 or more it fits and moves on. I gave WhatsApp the most weight because that's where Atom solves the problem.",
+"Sales through WhatsApp",
+"Money to invest",
+"Company timing, like a new store, investment or hiring",
+"CRM that connects with Atom",
+"A: 75 points or more",
+"The BDR starts here. It's worth more research and a very specific message.",
+"B: 50 to 74",
+"The BDR calls after the A accounts. The message uses the company's context.",
+"C: 30 to 49",
+"Goes last in the queue. If they engage, they move up.",
+"Below 30",
+"Not a fit yet. It stays with marketing and we check again if something changes.",
+"These weights are my starting point. I would compare them with the customers you have won and lost to adjust. From what I saw on your site and in the press, automotive and education are where you are strongest, so I would start with one of them.",
+"Who we look for inside it",
+"Who decides",
+"CRO, director or head of sales, director or head of marketing. In a smaller company, the CEO.",
+"Who opens the door",
+"RevOps, CRM and digital marketing. They usually feel the problem every day.",
+"Who uses or validates",
+"Customer service, after-sales and IT. They help with the decision but I wouldn't start with them.",
+"Who stays out",
+"Everyone else. They keep getting content by email and only go to sales if they ask to talk.",
+"If more than one person fits, the BDR starts with whoever has already interacted with us. Next comes whoever has a recent reason to talk, like a new role or a post on the topic. If nobody shows a signal, they start with the decision maker. And they talk to one person at a time so it doesn't feel like spam inside the company.",
+"What about the contacts already in Attio?",
+"I think this is your biggest pain. When we check the company we can already find out who holds the roles that matter and compare that with what's in the CRM. Then each contact gets a status:",
+"Confirmed",
+"The person is in Attio, at the company and in the right role. They move forward.",
+"Needs an update",
+"The person changed roles or left the company. We fix the record.",
+"Missing",
+"The person decides but isn't in Attio. We create the contact.",
+"Outside the ICP",
+"Doesn't go to sales. We don't delete anyone, we just make it clear to everybody that this contact is not for the BDR.",
+"Inbound and outbound come in differently",
+"This lead has already been through a campaign and came to us. If the company and the person fit, they go straight to the BDR with the summary ready.",
+"If the person who came in is a junior analyst at a great company, they keep getting content and we look for who decides there.",
+"The list starts from the customers who do best with you, in Brazil and in other countries. I look at who stayed, who uses it a lot and who got results. Then I look for similar companies.",
+"This list goes to marketing first, because they know how to teach the lead about Atom by email. Alongside that, we use the research to send a personalized message on LinkedIn. Sales helps by sharing what works with the best customers. If the lead engages earlier, we move the handoff up.",
+"2. A good message",
+"has a reason to arrive today.",
+"Before writing I want to know why it's worth talking to this person now. If I can't find a good reason, I'd rather talk about the industry than pretend I know them.",
+"About the company",
+"Website, LinkedIn and recent news. I want to know if it is growing, got investment, opened a new location or is hiring for sales or customer service.",
+"I also look at how it uses WhatsApp and what happens after someone clicks the ad. If the industry posts a lot on Instagram, like schools do, I check the company profile too.",
+"About the person",
+"LinkedIn and articles. I want to know if they were just hired or promoted, how long they have been there and what they post about work.",
+"I leave their personal Instagram out.",
+"About our history",
+"What is already in Attio. If someone at Atom has talked to this company before, we need to take that into account.",
+"How this becomes a message",
+"Clay finds the data, Claude summarizes it and writes the first version. Every data point is saved with its source and date. Anything without a source stays out of the message.",
+"What reaches Attio",
+"A short summary with the company's points, the signals AI found, who to talk to first, the pitch and the ready messages.",
+"Example of a first LinkedIn message, with a fictional company and person",
+"Hi Marina, how are you? I saw that you opened your fourth store and are hiring for customer service. At this stage it's common for leads that come in at night to go unanswered. Does that happen there too?",
+"How the channels work together",
+"This is how marketing nurtures. It starts by teaching about the problem and only then suggests a conversation.",
+"The message uses the research that is already done and goes out before the account reaches the BDR, but from the BDR's own LinkedIn account. So when they call, the person has already seen their name. For priority A companies, AI also suggests a comment on a recent post, and the BDR reviews and publishes it.",
+"Only comes in when the lead replies or gives permission. From there they are already talking to Atom.",
+"3. The BDR opens the account",
+"and already knows what to do.",
+"The BDR has a better chance of closing when they arrive with context. So they don't need to research anymore. They read a short summary in Attio and start the conversation.",
+"Attio · account page",
+"Example Motor Group",
+"Priority A",
+"Why it's a good fit",
+"It has four stores, runs ads that lead to WhatsApp and uses HubSpot.",
+"Why talk now",
+"It opened a store two months ago and has three open jobs in customer service.",
+"Talk first to",
+"Marina, head of marketing. She isn't the most senior person but she posts about lead generation and already replied to our message.",
+"Who else matters",
+"The sales director decides and the CRM analyst can open the door.",
+"Suggested pitch",
+"Answer every lead right away in every store without having to hire at the same pace.",
+"What she already got",
+"Three pieces of content by email and one LinkedIn message. She replied to the message yesterday.",
+"Ready messages",
+"Call opening, email reply and what to say if she already has a chatbot.",
+"Fictional company, people and data, just to show the format.",
+"When the account goes to the BDR",
+"For inbound",
+"Right away if the company and the person fit. The lead already came from a campaign, so there is nothing else to wait for.",
+"For outbound",
+"It moves after the lead has received the marketing emails and the personalized LinkedIn message. Some will arrive colder and that's fine, because the BDR's job is to call and convince. What changes is that they already know who to talk to and continue a conversation that has already started.",
+"If the lead engages earlier",
+"If they open the pricing page, ask for a trial or reply to an email or a message, they skip the rest of the nurturing and go straight to the BDR.",
+"If they don't accept the invite",
+"We wait about 7 days. If the person doesn't accept on LinkedIn, the account goes to the BDR with just the emails and they call anyway. The summary says the person hasn't seen the message yet.",
+"If the BDR rejects it",
+"They pick the category and subcategory of the reason. It's quick for them and helps us improve a lot.",
+"The deal pipeline in Attio",
+"I would use Attio's Deals. The deal is created when the lead is ready for the BDR and it stays the same deal until the end. That way we can see where each account stopped and how long it stayed there.",
+"1. New outbound",
+"Lead who already went through email and LinkedIn nurturing.",
+"2. Hot lead",
+"Came from inbound or engaged a lot. The BDR starts here.",
+"3. Attempting contact",
+"The BDR accepted it and made the first call or message.",
+"4. In conversation",
+"The person replied or answered the call.",
+"5. Meeting booked",
+"There is pain, interest and a date.",
+"6. Meeting held",
+"Sales takes the deal with the conversation summary.",
+"7. Proposal",
+"The proposal was sent and is being negotiated.",
+"8. Contract",
+"The contract was sent for signature.",
+"9. Won",
+"Implementation gets the sale summary.",
+"Lost",
+"Can happen at any stage and always with a reason.",
+"Every lost lead needs to be well categorized",
+"This goes for the lead the BDR didn't accept, for whoever isn't interested and for whoever didn't show up to the meeting. The BDR picks a category and a subcategory from a ready list. It's quick to fill in and later we can compare and understand where we are losing. If someone forgets, the automation reminds them.",
+"The BDR didn't accept",
+"Company",
+"Outside the ICP, already a customer or duplicated",
+"Person",
+"Left the company or doesn't decide",
+"Data",
+"Wrong phone or email",
+"If it's the person or the data, we fix it and try again. If the company doesn't fit, it goes back to marketing. If it's already a customer or a duplicate, it leaves the queue.",
+"No pain or interest",
+"Timing",
+"No budget now or another priority",
+"Solution",
+"Already uses a competitor or an integration is missing",
+"No reply",
+"Never answered or stopped replying",
+"If it's timing it goes back to nurturing with a date to try again. The rest goes to lost.",
+"The meeting didn't happen",
+"Rebooked",
+"Requested by the lead or by Atom",
+"Didn't show up and explained later or never replied",
+"Cancelled",
+"Priority changed, lost interest or the decision maker left",
+"Rebooked goes back to meeting booked. A no-show gets another try. Cancelled goes to nurturing or lost.",
+"Context can't get lost along the way",
+"From BDR to sales",
+"A summary goes along with who was contacted, the pain, the objections and what happened on the calls.",
+"From sales to implementation",
+"A summary goes along with what was sold, why the customer bought and what they expect to gain.",
+"The whole path",
+"from a contact in the CRM to a customer.",
+"Here is everything I explained so far in a single drawing. Each stage is saved in Attio, so anyone on the team can open the account and understand where it is.",
+"attracts and educates",
+"checks and researches",
+"calls and qualifies",
+"Sales",
+"closes",
+"Campaigns, website and referrals",
+"Stays with marketing",
+"Gets content by email and comes back when they show interest",
+"Outbound nurturing",
+"Marketing emails and a personalized LinkedIn message",
+"Similar to the best customers",
+"Attio base",
+"Already in the CRM",
+"Company fit?",
+"Right person?",
+"Research",
+"Website, news, LinkedIn and history become a summary",
+"Came from inbound?",
+"Ready for the BDR",
+"Creates the deal in Attio",
+"BDR queue",
+"Priority A, B or C with summary",
+"BDR accepts?",
+"First contact",
+"Calls and continues the conversation with context",
+"Pain and interest?",
+"Meeting booked",
+"Pain and objection noted",
+"Held?",
+"Reason required",
+"Fix it or back to marketing",
+"Reason required",
+"Nurturing or lost",
+"Reason required",
+"Rebook or lost",
+"Opportunity",
+"Sales gets the conversation summary",
+"Customer",
+"Implementation gets the sale summary",
+"Weekly report",
+"The team sees what worked and adjusts the list",
+"yes",
+"yes",
+"yes",
+"no",
+"no",
+"no",
+"nurtured or engaged",
+"yes",
+"yes",
+"no",
+"no",
+"no",
+"yes",
+"rebooked",
+"Scroll sideways to see the whole flow.",
+"What each name means",
+"Is in the base but hasn't been checked yet or is getting marketing content.",
+"The company fits, it's the right person and they already know a bit about Atom. Ready for the BDR.",
+"The BDR looked at the account, accepted it and made first contact.",
+"The BDR talked to them, confirmed there is pain and interest and booked the meeting.",
+"Opportunity",
+"The meeting happened and sales takes the account with all the context.",
+"4. I would change little in the stack",
+"and put Atom inside it.",
+"To me the biggest problem today is qualification. So I would only replace the tool that keeps Attio from having the lead's full story.",
+"Stays",
+"Everything is saved here. The check, the priority, the summary and the replies. The pipeline lives in Deals with the reasons.",
+"Stays",
+"It's already part of the team's routine and connects directly with Attio. It finds data on the company, the people and the website.",
+"Stays for now",
+"It brings contacts and sends the emails. After the test I would look at how many emails really reach the inbox to decide if it stays.",
+"Replace with HeyReach",
+"Waalaxy's direct integration is with HubSpot and Pipedrive. For LinkedIn replies to reach Attio, someone would have to build and look after that connection.",
+"HeyReach has an Attio app that saves the conversation on the person's page and adds the contact to a campaign from an Attio workflow. Since the app is built by the community, I would test it with a few accounts before migrating.",
+"Comes in",
+"Answers and qualifies inbound on WhatsApp and follows up with people who opted in and stopped replying. The lead tries the product before the first meeting and you get to show your own process as the example. Your website lists Attio among the integrations and the help center mentions the API, so the two can be connected.",
+"Claude and n8n",
+"Come in",
+"With Claude Code I build, test and document. Day to day the Anthropic API reads, checks and summarizes each lead. n8n just notices when something changes in Attio and calls the next step.",
+"Why I would build it in Claude Code",
+"We could set everything up directly in Clay and n8n. It works at first, but over time the rules end up spread across many flows, and when the ICP changes someone has to remember to fix them one by one.",
+"That's why I would start with a repository that holds Atom's context. It says who you sell to, how you talk and what you have already learned. Claude Code reads it before building anything and the automations use the same rules every day.",
+"gtm-atom",
+"How I would organize the repository",
+"Context",
+"ICP, roles, industries, competitors, objections, tone of voice and what the best customers have in common.",
+"Skills",
+"The steps AI follows to check the company, check the person, build the summary and write the message.",
+"Automations",
+"What each one does, its trigger and its spending limit.",
+"Tests",
+"The accounts the team already checked by hand. Every new rule runs through them before going live.",
+"Decisions",
+"What changed, when it changed and why.",
+"What you get from it",
+"AI talks like Atom",
+"With the right context it knows what a good customer looks like for you. Without it, it writes the same message it would write for any company.",
+"Changes are easy",
+"Did the ICP change? We update it in one place and every automation uses the new rule. If it gets worse we can go back to the previous version.",
+"Knowledge stays in the company",
+"If I go on vacation, someone else opens the repository, understands what was done and carries on.",
+"The next project is faster",
+"The context is already there for a proposal, an onboarding or a new country. We don't start from scratch again.",
+"Where each automation runs",
+"Each automation does one thing only. That way, when something breaks we know where it was and the rest keeps running.",
+"Automation",
+"Trigger",
+"Where it runs",
+"What I expect",
+"Check the company",
+"Trigger",
+"New company in Attio or 90 days without a check",
+"Where it runs",
+"Attio notifies n8n, Clay gets the data and Claude checks it",
+"What I expect",
+"Points and priority in Attio with the reason and source",
+"Check the people",
+"Trigger",
+"The company got 30 points or more",
+"Where it runs",
+"n8n, Clay and Claude",
+"What I expect",
+"Status of each contact and who to talk to first",
+"Nurture by email",
+"Trigger",
+"Marketing approves the list",
+"Where it runs",
+"What I expect",
+"Whoever replied or engaged shows up in Attio",
+"LinkedIn message",
+"Trigger",
+"The research is ready and the text was reviewed",
+"Where it runs",
+"HeyReach on the BDR account",
+"What I expect",
+"Message sent and conversation saved on the person record",
+"Hand off to the BDR",
+"Trigger",
+"Inbound with fit, nurturing done or strong engagement",
+"Where it runs",
+"n8n calls Claude and saves to Attio",
+"What I expect",
+"Deal created, summary ready and BDR notified",
+"WhatsApp conversation",
+"Trigger",
+"The lead writes to us or opts in",
+"Where it runs",
+"What I expect",
+"Lead answered right away and summary saved in Attio",
+"Sort the replies",
+"Trigger",
+"A reply came in on any channel",
+"Where it runs",
+"n8n and Claude",
+"What I expect",
+"Other sends stop and the BDR gets notified with a suggested reply",
+"Check everything",
+"Trigger",
+"Every day",
+"Where it runs",
+"What I expect",
+"The team is told if something failed, if there are duplicates or if spending went up",
+"Weekly report",
+"Trigger",
+"Every Monday morning",
+"Where it runs",
+"n8n reads Deals and Claude summarizes",
+"What I expect",
+"The team decides what to change",
+"What if something fails?",
+"A tool went down",
+"n8n tries three more times, waiting longer each time. If the error continues it goes to a pending list and someone on the team gets notified.",
+"The trigger fired twice",
+"Each step has a code with the account and the stage. If it already ran, it doesn't run again. So nobody gets the same message twice.",
+"AI got it wrong",
+"Before saving to Attio the system checks for points, reason and source. If anything is missing it is marked for review and doesn't reach the BDR as if it were right.",
+"Someone fixed it by hand",
+"What a person changed counts more than the AI. The automation doesn't overwrite it and only suggests the change.",
+"Research stopped",
+"Inbound doesn't wait. The lead goes to the BDR with what we already have and a note that the summary is incomplete.",
+"We need to stop everything",
+"A single button pauses all sends. Research and logging in Attio keep going.",
+"How I would control the cost",
+"Cheap first",
+"I start with what is already in Attio and the website. I only use Clay credits for what is missing and only research people when the company fits.",
+"Don't pay twice",
+"All research is saved with its date. I only redo it after 90 days or if a new signal shows up.",
+"The right model for each task",
+"A smaller Claude model sorts replies and checks records. The larger one is for the summary and message of A accounts.",
+"Monthly limit",
+"Each tool has a limit. At 80% the team gets a warning and at 100% outbound research stops. Inbound has its own reserve.",
+"Each check also records the company, the tool and the amount spent. With that we can see the cost per company, per contact, per meeting and per customer, and CAC gets much easier to calculate. The test with 50 companies already shows how much the whole base would cost before we spend it.",
+"How I would avoid getting blocked",
+"Losing a domain, a number or a LinkedIn account costs more than sending fewer messages. That's why I would start slowly on every channel.",
+"I use a separate domain for outbound, so Atom's main email is better protected. I set up SPF, DKIM and DMARC, validate addresses before sending and increase volume little by little.",
+"Google recommends staying below 0.1% spam complaints and never reaching 0.3%. I would pause the campaign at 0.1%.",
+"LinkedIn doesn't allow tools that automate actions. That goes for both Waalaxy and HeyReach, so the risk gets smaller but is never zero.",
+"I would start with about 10 invites a day per BDR, beginning with the A accounts. At first a person reviews every message. If any warning shows up we pause the tool and they continue by hand, by phone and by email.",
+"Only people who wrote to us or opted in get messages, always through the official API. Campaigns and support use different numbers so one doesn't bring the other down.",
+"Meta pauses message templates that get a lot of complaints and disables them the third time. I would track quality every day and change the text before that.",
+"And there is one rule for all of them. If a person asks to stop on one channel, they stop getting messages on all of them. This lives in a field in Attio and every automation checks it before sending.",
+"How I would get this running",
+"I wouldn't start by automating everything. First we test the message and see what works. Then we automate little by little.",
+"By day 30: test",
+"I write the context with the team and get the email domain ready. I pick one industry and about 50 companies, check them by hand and compare with AI. The BDR starts with inbound, which already arrives warmer. The first LinkedIn messages go to the A accounts and, once the domain is ready, marketing starts the emails. We review everything before sending.",
+"By day 45: adjust",
+"I fix what the BDR rejected, document everything and take it to the rest of the Brazil base. At this point the BDR starts getting the outbound leads that were nurtured.",
+"By day 60: scale",
+"Atom takes over first contact and re-engagement. Language, roles and sources become settings, so another country can use it without redoing everything.",
+"5. The system learns",
+"and the team decides.",
+"AI helps show the way but doesn't make the decision. Every Monday the team gets a report with what worked, what didn't and what is worth changing.",
+"Weekly report",
+"What we learned this week",
+"What worked",
+"Dealerships that recently opened a store accepted more meetings.",
+"What didn't work",
+"The BDR rejected several accounts because the contact had already left the company.",
+"What we heard most",
+"“Leads come in at night and nobody answers.”",
+"What to change in the pitch",
+"Start with after-hours service and leave the CRM integration for later.",
+"AI suggestion",
+"Check the role again one day before passing it to the BDR. The team decides whether to change it.",
+"Fictional example of the report.",
+"Where this learning comes from",
+"Rejections every week",
+"I look at what the BDR rejected and why. That shows which kinds of companies and contacts we should stop looking for.",
+"Meetings every month",
+"I look at what made the lead agree to talk. It may have been the message, the call or a pain that came up.",
+"Deals every quarter",
+"I look at who bought, who didn't and what to change in the pitch. Marketing gets this feedback too.",
+"Customers who stayed",
+"If a customer is getting good results, I take that example to a company with the same profile. That helps a lot when selling.",
+"How we know it worked",
+"I wouldn't set a number now because I don't know where things stand today. In the first two weeks I would measure the starting point and then look at four things:",
+"BDR time",
+"How much time they stop spending on research.",
+"Leads handled",
+"How many leads each BDR can work per week.",
+"Conversion with good fit",
+"How many A and B accounts become meetings and then customers.",
+"Team feedback",
+"If the BDR trusts the list and if the summary helps on the call.",
+"What the challenge doesn't ask",
+"but I would look at too.",
+"Cleaning the CRM solves today's problem. I would also look at these points so it doesn't come back in six months.",
+"Where do bad contacts come in?",
+"If we only clean, Attio will fill up again. I would try to understand where the bad contacts come from and put the check right at the entrance.",
+"What in the CRM is already valuable?",
+"Among these contacts there must be good companies that talked to you and stopped. I would go back to them before buying a new list. I'd start with those who didn't close just because it wasn't the right time.",
+"Who used it and changed companies?",
+"Someone who liked Atom and moved to another company is one of the best ways in. We can get an alert when that happens.",
+"How many people at Atom talk to the same account?",
+"Four people at the same company can't get the same message on the same day. Each account would have an owner and an order for who we contact.",
+"Does the BDR trust the list?",
+"If they don't trust it they will research everything again. That's why the account page shows the reason and the source. The first number I would track is how many accounts they accept.",
+"I have done something similar.",
+"At a B2B edtech, an analyst on my team and I built a flow that researched the schools' websites and Instagram profiles, which is where they post the most, and combined it with the CRM history. The SDR got a summary with ready-to-use lines. Before that they did all this research by hand.",
+"leads the team could handle",
+"meetings booked",
+"What I assumed and would confirm with you",
+"Qualification",
+"I assumed there is no standard way to check companies and contacts today.",
+"ICP",
+"It's my hypothesis based on what I found publicly. I would validate it with the customers you already have.",
+"Volume, plan and budget",
+"I don't know the size of the base or the plan of each tool. That's why I only used what comes with Attio, which is fields, lists and Deals.",
+"Personal data",
+"I would only use public, work-related data, following Brazil's LGPD. For the other countries I would confirm the local rules with you before starting.",
+"Léo Ippolito · December 2026"], "es": ["1. Calificar",
+"2. Personalizar",
+"3. Handoff",
+"Mapa",
+"4. Stack",
+"5. Mejorar",
+"Más allá del pedido",
+"Portafolio",
+"Challenge GTM Engineer · Atom · diciembre de 2026",
+"El BDR solo habla con quien importa",
+"y ya llega sabiendo qué decir.",
+"Aquí muestro cómo pasaría del CRM de hoy, que está lleno de contactos que no importan, a un BDR que abre una cuenta y ya puede trabajarla.",
+"Una empresa con 100 contactos donde solo 4 importan.",
+"Hoy el BDR busca esos 4 a mano. Los números son solo un ejemplo.",
+"En 30 segundos",
+"Contactos ya tienen. Falta saber con quién hablar primero.",
+"El problema:",
+"el BDR recibe un montón de contactos sin saber quién es bueno y quién va primero. Y la campaña termina llegando a gente que nunca va a comprar.",
+"Lo que yo haría:",
+"mirar primero la empresa y después la persona. Solo gasto tiempo y dinero en investigación y mensajes con quien pasa las dos.",
+"Dónde entra Atom:",
+"usamos la propia Atom para atender, calificar y retomar los leads. Así quien llega ya ve el producto funcionando.",
+"1. Primero la empresa.",
+"Después la persona.",
+"No tiene sentido investigar a 100 personas de una empresa que no va a comprar. Entonces solo miro el contacto después de que la empresa pasa.",
+"Qué miro en la empresa",
+"Un CRM que se conecta con Atom",
+"HubSpot, Salesforce o Zoho, por ejemplo. Se puede descubrir por el sitio, por las vacantes abiertas y por los datos de tecnología de Clay. Esto da puntos pero no elimina a nadie.",
+"Ventas de verdad por WhatsApp",
+"Aquí es donde Atom hace la diferencia. Se nota por el botón de WhatsApp en el sitio, por los anuncios que llevan a la conversación, por el número de sedes y por las vacantes de SDR o atención.",
+"Dinero para invertir",
+"Miro la facturación estimada, el valor de cada venta y si hubo inversión o expansión reciente. Si la empresa está creciendo va a necesitar atender a más gente.",
+"Cómo una empresa se vuelve A, B o C",
+"Cada empresa suma hasta 100 puntos. Con 30 o más tiene fit y sigue en el proceso. Le puse más peso a WhatsApp porque es donde Atom resuelve el problema.",
+"Venta por WhatsApp",
+"Dinero para invertir",
+"Momento de la empresa, como tienda nueva, inversión o contratación",
+"CRM que se conecta con Atom",
+"A: 75 puntos o más",
+"El BDR empieza por aquí. Vale la pena investigar más y escribir un mensaje bien específico.",
+"B: de 50 a 74",
+"El BDR llama después de las cuentas A. El mensaje usa el contexto de la empresa.",
+"C: de 30 a 49",
+"Queda al final de la cola. Si interactúa, sube de prioridad.",
+"Menos de 30",
+"Todavía no tiene fit. Sigue con marketing y la evaluamos de nuevo si algo cambia.",
+"Estos pesos son mi punto de partida. Los compararía con los clientes que ustedes ya ganaron y perdieron para ajustar. Por lo que vi en el sitio y en la prensa, automotriz y educación es donde son más fuertes, entonces empezaría por uno de ellos.",
+"A quién buscamos dentro de ella",
+"Quien decide",
+"CRO, director o head de ventas, director o head de marketing. En una empresa más chica, el CEO.",
+"Quien abre la puerta",
+"RevOps, CRM y marketing digital. Son quienes suelen sentir el problema todos los días.",
+"Quien usa o valida",
+"Atención, posventa y TI. Ayudan en la decisión pero yo no empezaría por ellos.",
+"Quien queda fuera",
+"Todos los demás. Siguen recibiendo contenido por email y solo van a ventas si piden contacto.",
+"Si más de una persona sirve, el BDR empieza por quien ya interactuó con nosotros. Después viene quien tiene un motivo reciente para conversar, como un cargo nuevo o un post sobre el tema. Si nadie tiene una señal empieza por quien decide. Y habla con una persona a la vez para no parecer spam dentro de la empresa.",
+"¿Y los contactos que ya están en Attio?",
+"Creo que aquí está el mayor dolor de ustedes. Cuando evaluamos la empresa ya podemos descubrir quién ocupa los cargos que importan y compararlo con lo que está en el CRM. Entonces cada contacto queda con un estado:",
+"Confirmado",
+"La persona está en Attio, en la empresa y en el cargo correcto. Sigue en el proceso.",
+"Hay que actualizar",
+"La persona cambió de cargo o salió de la empresa. Corregimos el registro.",
+"Falta",
+"La persona decide pero no está en Attio. Creamos el contacto.",
+"Fuera del ICP",
+"No sigue a ventas. No borramos a nadie, solo dejamos claro para todos que ese contacto no es para el BDR.",
+"Inbound y outbound entran de maneras distintas",
+"Este lead ya pasó por una campaña y vino hasta nosotros. Si la empresa y la persona tienen fit va directo al BDR con el resumen listo.",
+"Si quien llegó fue un analista junior de una empresa excelente, sigue recibiendo contenido y nosotros buscamos quién decide ahí adentro.",
+"La lista nace de los clientes a los que mejor les va con ustedes, en Brasil y en los otros países. Miro quién se quedó, quién usa mucho y quién tuvo resultados. Después busco empresas parecidas.",
+"Esta lista va primero a marketing, que es quien sabe enseñarle al lead sobre Atom por email. Junto con eso usamos la investigación para mandar un mensaje personalizado en LinkedIn. Ventas ayuda contando qué funciona con los mejores clientes. Si el lead interactúa antes adelantamos el pase.",
+"2. Un buen mensaje",
+"tiene un motivo para llegar hoy.",
+"Antes de escribir quiero saber por qué vale la pena hablar con esta persona ahora. Si no encuentro un buen motivo, prefiero hablar del sector que fingir que la conozco.",
+"Sobre la empresa",
+"Sitio, LinkedIn y noticias recientes. Quiero saber si está creciendo, si recibió inversión, si abrió una sede nueva y si está contratando para ventas o atención.",
+"También miro cómo usa WhatsApp y qué pasa después de que alguien hace clic en el anuncio. Si el sector publica mucho en Instagram, como las escuelas, también miro el perfil de la empresa.",
+"Sobre la persona",
+"LinkedIn y notas de prensa. Quiero saber si acaba de ser contratada o ascendida, cuánto tiempo lleva ahí y qué publica sobre su trabajo.",
+"El Instagram personal lo dejo afuera.",
+"Sobre nuestra historia",
+"Lo que ya está en Attio. Si alguien de Atom ya habló con esta empresa tenemos que tenerlo en cuenta.",
+"Cómo esto se vuelve texto",
+"Clay busca, Claude resume y escribe la primera versión. Cada dato queda guardado con la fuente y la fecha. Lo que no tenga fuente no entra en el mensaje.",
+"Qué llega a Attio",
+"Un resumen corto con los puntos de la empresa, las señales que encontró la IA, con quién hablar primero, el pitch y los mensajes listos.",
+"Ejemplo de primer mensaje en LinkedIn, con empresa y persona ficticias",
+"Hola Marina, ¿cómo estás? Vi que abrieron la cuarta tienda y están contratando para atención. En esta etapa es común que el lead que llega de noche se quede sin respuesta. ¿Les pasa también?",
+"Cómo trabajan juntos los canales",
+"Es por donde marketing nutre. Empieza enseñando sobre el problema y solo después propone una conversación.",
+"El mensaje usa la investigación que ya está lista y sale antes de que la cuenta le llegue al BDR, pero desde su cuenta de LinkedIn. Así cuando llame la persona ya vio su nombre. En las empresas con prioridad A la IA también sugiere un comentario en un post reciente y el BDR lo revisa y lo publica.",
+"Solo entra cuando el lead responde o autoriza. Ahí ya conversa con Atom.",
+"3. El BDR abre la cuenta",
+"y ya sabe qué hacer.",
+"El BDR tiene más chances de cerrar cuando llega con contexto. Entonces ya no necesita investigar. Lee un resumen corto en Attio y empieza la conversación.",
+"Attio · ficha de la cuenta",
+"Grupo Ejemplo Autos",
+"Prioridad A",
+"Por qué es buena",
+"Tiene cuatro tiendas, hace anuncios que llevan a WhatsApp y usa HubSpot.",
+"Por qué hablar ahora",
+"Abrió una tienda hace dos meses y tiene tres vacantes de atención.",
+"Habla primero con",
+"Marina, head de marketing. No tiene el cargo más alto pero publica sobre generación de leads y ya respondió nuestro mensaje.",
+"Quién más importa",
+"El director comercial decide y la analista de CRM puede abrir la puerta.",
+"Pitch sugerido",
+"Responder a todos los leads al instante en todas las tiendas sin tener que contratar al mismo ritmo.",
+"Qué recibió ya",
+"Tres contenidos por email y un mensaje en LinkedIn. Respondió el mensaje ayer.",
+"Mensajes listos",
+"Apertura de la llamada, respuesta por email y qué decir si ya tiene un chatbot.",
+"Empresa, personas y datos ficticios, solo para mostrar el formato.",
+"Cuándo pasa la cuenta al BDR",
+"En el inbound",
+"Pasa en el momento si la empresa y la persona tienen fit. El lead ya vino de una campaña, entonces no hay que esperar nada más.",
+"En el outbound",
+"Pasa después de que el lead recibió los emails de marketing y el mensaje personalizado en LinkedIn. Algunos van a llegar más fríos y está bien, porque el trabajo del BDR es llamar y convencer. Lo que cambia es que ya sabe con quién hablar y sigue una conversación que ya empezó.",
+"Si el lead interactúa antes",
+"Si abre la página de precios, pide probar o responde un email o un mensaje se salta el resto de la nutrición y va directo al BDR.",
+"Si no acepta la invitación",
+"Esperamos unos 7 días. Si la persona no acepta en LinkedIn la cuenta pasa al BDR solo con los emails y él llama de todas formas. El resumen avisa que todavía no vio el mensaje.",
+"Si el BDR lo rechaza",
+"Elige la categoría y la subcategoría del motivo. Es rápido para él y nos ayuda mucho a mejorar.",
+"El embudo de negocios en Attio",
+"Usaría la parte de negocios de Attio, que es Deals. El negocio nace cuando el lead está listo para el BDR y es el mismo negocio hasta el final. Así se ve dónde se detuvo cada cuenta y cuánto tiempo estuvo ahí.",
+"1. Outbound nuevo",
+"Lead que ya pasó por la nutrición de email y LinkedIn.",
+"2. Lead caliente",
+"Vino del inbound o interactuó mucho. El BDR empieza por aquí.",
+"3. Intentando contacto",
+"El BDR aceptó y ya hizo la primera llamada o mensaje.",
+"4. En conversación",
+"La persona respondió o atendió la llamada.",
+"5. Reunión agendada",
+"Hay dolor, hay interés y hay fecha.",
+"6. Reunión hecha",
+"Ventas toma el negocio con el resumen de la conversación.",
+"7. Propuesta",
+"La propuesta fue enviada y está en negociación.",
+"8. Contrato",
+"El contrato fue enviado para firmar.",
+"9. Ganado",
+"Implementación recibe el resumen de la venta.",
+"Perdido",
+"Puede pasar en cualquier etapa y siempre con motivo.",
+"Todo lead perdido tiene que quedar bien categorizado",
+"Esto vale para el lead que el BDR no aceptó, para quien no tiene interés y para quien no se presentó a la reunión. El BDR elige una categoría y una subcategoría de una lista ya definida. Es rápido de marcar y después podemos comparar y entender dónde estamos perdiendo. Si alguien se olvida la automatización avisa.",
+"El BDR no aceptó",
+"Empresa",
+"Fuera del ICP, ya es cliente o está duplicada",
+"Persona",
+"Salió de la empresa o no decide",
+"Dato",
+"Teléfono o email equivocado",
+"Si es la persona o el dato lo corregimos y probamos de nuevo. Si la empresa no tiene fit vuelve a marketing. Si ya es cliente o está duplicada sale de la cola.",
+"No hay dolor o interés",
+"Momento",
+"Sin presupuesto ahora o con otra prioridad",
+"Solución",
+"Ya usa un competidor o falta una integración",
+"Sin respuesta",
+"Nunca atendió o dejó de responder",
+"Si es momento vuelve a nutrición con una fecha para intentar otra vez. El resto va a perdido.",
+"La reunión no se hizo",
+"Reagendó",
+"A pedido del lead o de Atom",
+"No apareció y avisó después o no respondió más",
+"Canceló",
+"Cambió la prioridad, perdió el interés o quien decide salió",
+"Reagendó vuelve a reunión agendada. El no-show recibe un nuevo intento. Canceló va a nutrición o perdido.",
+"El contexto no se puede perder en el camino",
+"Del BDR a ventas",
+"Va un resumen con quién ya se habló, cuál es el dolor, cuáles fueron las objeciones y qué pasó en las llamadas.",
+"De ventas a implementación",
+"Va un resumen de lo que se vendió, por qué compró el cliente y qué espera ganar.",
+"El camino completo",
+"del contacto en el CRM hasta el cliente.",
+"Aquí está todo lo que expliqué hasta ahora en un solo dibujo. Cada etapa queda guardada en Attio, así que cualquier persona del equipo abre la cuenta y entiende dónde está.",
+"atrae y educa",
+"evalúa e investiga",
+"llama y califica",
+"Ventas",
+"cierra",
+"Campañas, sitio y recomendación",
+"Sigue con marketing",
+"Recibe contenido por email y vuelve cuando muestra interés",
+"Nutrición del outbound",
+"Emails de marketing y mensaje personalizado en LinkedIn",
+"Parecidas a los mejores clientes",
+"Base de Attio",
+"Quien ya está en el CRM",
+"¿Empresa con fit?",
+"¿Persona correcta?",
+"Investigación",
+"Sitio, noticias, LinkedIn e historial se vuelven un resumen",
+"¿Vino del inbound?",
+"Listo para el BDR",
+"Crea el negocio en Attio",
+"Cola del BDR",
+"Prioridad A, B o C con resumen",
+"¿BDR acepta?",
+"Primer contacto",
+"Llama y sigue la conversación con contexto",
+"¿Hay dolor e interés?",
+"Reunión agendada",
+"Dolor y objeción anotados",
+"¿Se hizo?",
+"Motivo obligatorio",
+"Corregir o volver a marketing",
+"Motivo obligatorio",
+"Nutrición o perdido",
+"Motivo obligatorio",
+"Reagenda o perdido",
+"Oportunidad",
+"Ventas recibe el resumen de la conversación",
+"Cliente",
+"Implementación recibe el resumen de la venta",
+"Reporte de la semana",
+"El equipo ve qué funcionó y ajusta la lista",
+"sí",
+"sí",
+"sí",
+"no",
+"no",
+"no",
+"nutrido o interactuó",
+"sí",
+"sí",
+"no",
+"no",
+"no",
+"sí",
+"reagendó",
+"Desliza hacia el lado para ver el flujo completo.",
+"Qué quiere decir cada nombre",
+"Entró en la base pero todavía no fue evaluado o está recibiendo contenido de marketing.",
+"La empresa tiene fit, la persona es la correcta y ya conoce un poco Atom. Está listo para el BDR.",
+"El BDR miró la cuenta, la aceptó y ya hizo el primer contacto.",
+"El BDR conversó, confirmó que hay dolor e interés y agendó la reunión.",
+"Oportunidad",
+"La reunión se hizo y ventas toma la cuenta con todo el contexto.",
+"4. Cambiaría poco en el stack",
+"y pondría a Atom adentro.",
+"Para mí el mayor problema hoy es la calificación. Entonces solo cambiaría la herramienta que no deja que Attio tenga la historia completa del lead.",
+"Se queda",
+"Todo queda guardado aquí. La evaluación, la prioridad, el resumen y las respuestas. El embudo queda en Deals con los motivos.",
+"Se queda",
+"Ya es parte de la rutina del equipo y se conecta directo con Attio. Busca los datos de la empresa, de las personas y del sitio.",
+"Se queda por ahora",
+"Trae contactos y envía los emails. Después de la prueba miraría cuántos emails llegan de verdad a la bandeja de entrada para decidir si sigue.",
+"Lo cambio por HeyReach",
+"La integración directa de Waalaxy es con HubSpot y Pipedrive. Para que la respuesta de LinkedIn llegue a Attio alguien tendría que crear y cuidar esa conexión.",
+"HeyReach tiene una app en Attio que guarda la conversación en la ficha de la persona y agrega el contacto a la campaña desde un flujo del propio Attio. Como la app es de la comunidad la probaría con pocas cuentas antes de migrar.",
+"Entra",
+"Atiende y califica el inbound en WhatsApp y retoma a quien ya autorizó y dejó de responder. El lead prueba el producto antes de la primera reunión y ustedes muestran su propio proceso como ejemplo. Su sitio pone a Attio entre las integraciones y el centro de ayuda habla de la API, así que se pueden conectar.",
+"Claude y n8n",
+"Entran",
+"Con Claude Code construyo, pruebo y documento. En el día a día la API de Anthropic lee, evalúa y resume cada lead. n8n solo avisa cuando algo cambia en Attio y llama al siguiente paso.",
+"Por qué lo construiría en Claude Code",
+"Se podría armar todo directo en Clay y n8n. Al principio funciona, pero con el tiempo las reglas quedan repartidas en varios flujos y cuando cambia el ICP alguien tiene que acordarse de corregir uno por uno.",
+"Por eso empezaría por un repositorio con el contexto de Atom. Ahí queda escrito a quién le venden, cómo hablan y qué ya aprendieron. Claude Code lo lee antes de construir cualquier cosa y las automatizaciones usan las mismas reglas en el día a día.",
+"gtm-atom",
+"Cómo organizaría el repositorio",
+"Contexto",
+"ICP, cargos, sectores, competidores, objeciones, tono de voz y qué tienen en común los mejores clientes.",
+"Habilidades",
+"El paso a paso que sigue la IA para evaluar la empresa, revisar la persona, armar el resumen y escribir el mensaje.",
+"Automatizaciones",
+"Qué hace cada una, cuál es el disparador y cuál es el límite de gasto.",
+"Pruebas",
+"Las cuentas que el equipo ya evaluó a mano. Toda regla nueva pasa por ellas antes de salir.",
+"Decisiones",
+"Qué cambió, cuándo cambió y por qué.",
+"Qué ganan con esto",
+"La IA habla como Atom",
+"Con el contexto correcto sabe qué es un buen cliente para ustedes. Sin eso escribe el mismo mensaje que escribiría para cualquier empresa.",
+"Cambiar es fácil",
+"¿Cambió el ICP? Lo modificamos en un solo lugar y todas las automatizaciones usan la regla nueva. Si empeora se puede volver a la versión anterior.",
+"El conocimiento queda en la empresa",
+"Si me voy de vacaciones otra persona abre el repositorio, entiende lo que se hizo y sigue.",
+"El próximo proyecto sale más rápido",
+"El contexto ya está listo para una propuesta, un onboarding o un país nuevo. No empezamos de cero otra vez.",
+"Dónde corre cada automatización",
+"Cada automatización hace una sola cosa. Así cuando algo se rompe sabemos dónde fue y el resto sigue corriendo.",
+"Automatización",
+"Disparador",
+"Dónde corre",
+"Qué espero",
+"Evaluar la empresa",
+"Disparador",
+"Empresa nueva en Attio o 90 días sin evaluar",
+"Dónde corre",
+"Attio avisa a n8n, Clay busca los datos y Claude evalúa",
+"Qué espero",
+"Puntos y prioridad en Attio con el motivo y la fuente",
+"Revisar las personas",
+"Disparador",
+"La empresa sumó 30 puntos o más",
+"Dónde corre",
+"n8n, Clay y Claude",
+"Qué espero",
+"Estado de cada contacto y con quién hablar primero",
+"Nutrir por email",
+"Disparador",
+"Marketing aprueba la lista",
+"Dónde corre",
+"Qué espero",
+"Quien respondió o interactuó aparece en Attio",
+"Mensaje en LinkedIn",
+"Disparador",
+"La investigación está lista y el texto fue revisado",
+"Dónde corre",
+"HeyReach en la cuenta del BDR",
+"Qué espero",
+"Mensaje enviado y conversación guardada en la ficha de la persona",
+"Entregar al BDR",
+"Disparador",
+"Inbound con fit, nutrición completa o interacción fuerte",
+"Dónde corre",
+"n8n llama a Claude y guarda en Attio",
+"Qué espero",
+"Negocio creado, resumen listo y aviso al BDR",
+"Conversación en WhatsApp",
+"Disparador",
+"El lead escribe o autoriza",
+"Dónde corre",
+"Qué espero",
+"Lead atendido en el momento y resumen guardado en Attio",
+"Separar las respuestas",
+"Disparador",
+"Llegó una respuesta en cualquier canal",
+"Dónde corre",
+"n8n y Claude",
+"Qué espero",
+"Los otros envíos paran y el BDR recibe el aviso con una sugerencia de respuesta",
+"Revisar todo",
+"Disparador",
+"Todos los días",
+"Dónde corre",
+"Qué espero",
+"Aviso al equipo si algo falló, si hay contactos repetidos o si subió el gasto",
+"Reporte de la semana",
+"Disparador",
+"Todos los lunes a la mañana",
+"Dónde corre",
+"n8n lee Deals y Claude resume",
+"Qué espero",
+"El equipo decide qué cambiar",
+"¿Y si algo falla?",
+"Se cayó una herramienta",
+"n8n intenta tres veces más con un intervalo mayor cada vez. Si el error continúa va a una lista de pendientes y alguien del equipo recibe el aviso.",
+"El disparador se activó dos veces",
+"Cada paso tiene un código con la cuenta y la etapa. Si ya corrió no corre de nuevo. Así nadie recibe el mismo mensaje dos veces.",
+"La IA respondió mal",
+"Antes de guardar en Attio el sistema revisa si hay puntos, motivo y fuente. Si falta algo queda marcado para revisar y no le llega al BDR como correcto.",
+"Alguien corrigió a mano",
+"Lo que cambió una persona vale más que la IA. La automatización no escribe encima y solo sugiere el cambio.",
+"La investigación se detuvo",
+"El inbound no espera. El lead va al BDR con lo que ya tenemos y un aviso de que el resumen está incompleto.",
+"Hay que parar todo",
+"Un solo botón pausa todos los envíos. La investigación y el registro en Attio continúan.",
+"Cómo controlaría el costo",
+"Primero lo barato",
+"Empiezo por lo que ya está en Attio y por el sitio. Solo uso créditos de Clay en lo que falte y solo investigo personas cuando la empresa tiene fit.",
+"No pagar dos veces",
+"Toda investigación queda guardada con la fecha. Solo la rehago después de 90 días o si aparece una señal nueva.",
+"El modelo correcto para cada tarea",
+"Un modelo más chico de Claude separa respuestas y revisa registros. El más grande queda para el resumen y el mensaje de las cuentas A.",
+"Límite por mes",
+"Cada herramienta tiene un límite. Al 80% el equipo recibe un aviso y al 100% la investigación de outbound se pausa. El inbound tiene una reserva aparte.",
+"Cada evaluación también guarda la empresa, la herramienta y el valor gastado. Con eso se ve el costo por empresa, por contacto, por reunión y por cliente y calcular el CAC es mucho más fácil. La prueba con 50 empresas ya muestra cuánto costaría correr toda la base antes de gastarlo.",
+"Cómo evitaría bloqueos",
+"Perder un dominio, un número o una cuenta de LinkedIn cuesta más que mandar menos mensajes. Por eso empezaría despacio en todos los canales.",
+"Uso un dominio aparte para outbound, así el email principal de Atom queda más protegido. Configuro SPF, DKIM y DMARC, valido las direcciones antes de enviar y aumento el volumen de a poco.",
+"Google recomienda quedarse por debajo de 0,1% de quejas de spam y nunca llegar a 0,3%. Yo pausaría la campaña ya en 0,1%.",
+"LinkedIn no permite herramientas que automatizan acciones. Eso vale para Waalaxy y para HeyReach, así que el riesgo baja pero nunca es cero.",
+"Empezaría con unas 10 invitaciones por día por BDR y por las cuentas A. Al principio una persona revisa todos los mensajes. Si aparece cualquier aviso pausamos la herramienta y él sigue a mano, por llamada y por email.",
+"Solo recibe quien escribió o autorizó, siempre por la API oficial. Campaña y atención quedan en números distintos para que uno no tumbe al otro.",
+"Meta pausa la plantilla de mensaje que recibe muchas quejas y a la tercera vez la desactiva. Yo seguiría la calidad todos los días y cambiaría el texto antes.",
+"Y hay una regla que vale para todos. Si la persona pidió parar en un canal deja de recibir en todos. Eso queda en un campo en Attio y toda automatización lo revisa antes de enviar.",
+"Cómo lo pondría en marcha",
+"No empezaría automatizando todo. Primero probamos el mensaje y vemos qué funciona. Después vamos automatizando de a poco.",
+"Hasta el día 30: probar",
+"Escribo el contexto con el equipo y preparo el dominio de email. Elijo un sector y unas 50 empresas, las evalúo a mano y comparo con la IA. El BDR empieza por el inbound, que ya llega más caliente. Los primeros mensajes de LinkedIn salen para las cuentas A y, cuando el dominio esté listo, marketing empieza los emails. Revisamos todo antes de enviar.",
+"Hasta el día 45: ajustar",
+"Corrijo lo que el BDR rechazó, documento todo y lo llevo al resto de la base de Brasil. Aquí el BDR ya empieza a recibir los leads de outbound que fueron nutridos.",
+"Hasta el día 60: escalar",
+"Atom asume la primera atención y el seguimiento de los leads. Idioma, cargos y fuentes se vuelven configuración y otro país puede usarlo sin rehacer todo.",
+"5. El sistema aprende",
+"y el equipo decide.",
+"La IA ayuda a mostrar el camino pero no toma la decisión. Cada lunes el equipo recibe un reporte con lo que funcionó, lo que no funcionó y lo que vale la pena cambiar.",
+"Reporte de la semana",
+"Qué aprendimos esta semana",
+"Qué funcionó",
+"Los concesionarios que abrieron tienda hace poco aceptaron más reuniones.",
+"Qué no funcionó",
+"El BDR rechazó varias cuentas porque el contacto ya había salido de la empresa.",
+"Lo que más escuchamos",
+"“El lead llega de noche y nadie responde.”",
+"Qué cambiar en el pitch",
+"Empezar por la atención fuera de horario y dejar la integración con el CRM para después.",
+"Sugerencia de la IA",
+"Revisar el cargo otra vez un día antes de pasarlo al BDR. El equipo decide si lo cambia.",
+"Ejemplo ficticio del reporte.",
+"De dónde viene ese aprendizaje",
+"Los rechazos cada semana",
+"Miro qué rechazó el BDR y por qué. Eso muestra qué tipo de empresa y de contacto debemos dejar de buscar.",
+"Las reuniones cada mes",
+"Miro qué hizo que el lead aceptara la conversación. Puede haber sido el mensaje, la llamada o un dolor que apareció.",
+"Los contratos cada trimestre",
+"Miro quién compró, quién no compró y qué cambiar en el pitch. Marketing también recibe ese feedback.",
+"Los clientes que se quedaron",
+"Si a un cliente le está yendo bien llevo ese ejemplo a una empresa del mismo perfil. Eso ayuda mucho a la hora de vender.",
+"Cómo sabemos si funcionó",
+"No pondría un número ahora porque no sé cómo está hoy. En las dos primeras semanas mediría el punto de partida y después miraría cuatro cosas:",
+"Tiempo del BDR",
+"Cuánto tiempo deja de gastar en investigación.",
+"Leads atendidos",
+"Cuántos leads puede trabajar cada BDR por semana.",
+"Conversión con quien tiene fit",
+"Cuántas cuentas A y B se vuelven reunión y después cliente.",
+"Opinión del equipo",
+"Si el BDR confía en la lista y si el resumen ayuda en la llamada.",
+"Lo que el challenge no pregunta",
+"pero yo también miraría.",
+"Limpiar el CRM resuelve el problema de hoy. También miraría estos puntos para que no vuelva en seis meses.",
+"¿Por dónde entra el contacto malo?",
+"Si solo limpiamos, Attio se va a llenar otra vez. Intentaría entender de dónde vienen los contactos malos y pondría la evaluación justo en la entrada.",
+"¿Qué hay de valor en el CRM?",
+"Entre esos contactos debe haber empresas buenas que ya hablaron con ustedes y pararon. Volvería a ellas antes de comprar una lista nueva. Empezaría por quien no cerró solo porque no era el momento.",
+"¿Quién ya lo usó y cambió de empresa?",
+"Una persona a la que le gustó Atom y se fue a otra empresa es una de las mejores puertas de entrada. Se puede recibir un aviso cuando eso pasa.",
+"¿Cuántas personas de Atom hablan con la misma cuenta?",
+"No puede ser que cuatro personas de la misma empresa reciban el mismo mensaje el mismo día. Cada cuenta tendría un responsable y un orden de a quién contactamos.",
+"¿El BDR confía en la lista?",
+"Si no confía va a investigar todo de nuevo. Por eso la ficha muestra el motivo y la fuente. El primer número que seguiría es cuántas cuentas acepta.",
+"Ya hice algo parecido.",
+"En una edtech B2B armé con un analista de mi equipo un flujo que investigaba el sitio y el Instagram de las escuelas, que es donde más publican, y lo juntaba con el historial del CRM. El SDR recibía un resumen con frases listas. Antes hacía toda esa investigación a mano.",
+"de leads que el equipo podía atender",
+"de reuniones agendadas",
+"Lo que asumí y confirmaría con ustedes",
+"Calificación",
+"Asumí que hoy no existe un estándar para evaluar empresa y contacto.",
+"ICP",
+"Es una hipótesis mía con lo que encontré público. La validaría con los clientes que ustedes ya tienen.",
+"Volumen, plan y presupuesto",
+"No sé el tamaño de la base ni el plan de cada herramienta. Por eso usé solo lo que ya viene en Attio, que son campos, listas y Deals.",
+"Datos personales",
+"Usaría solo datos públicos y de trabajo, siguiendo la LGPD de Brasil. En los otros países confirmaría la regla local con ustedes antes de empezar.",
+"Léo Ippolito · Diciembre de 2026"]};
+const el=[...document.querySelectorAll('t-x')];D.pt=el.map(e=>e.textContent);
+const dots=document.getElementById('dots'),alt={pt:dots.getAttribute('aria-label'),en:'100 dots stand for the contacts of one company. Four are highlighted.',es:'100 puntos representan los contactos de una empresa. Cuatro están destacados.'};
+const set=(l,save)=>{el.forEach((e,i)=>e.textContent=D[l][i]);document.documentElement.lang=l==='pt'?'pt-BR':l;dots.setAttribute('aria-label',alt[l]);
+for(const x of['pt','en','es'])document.getElementById('l-'+x).setAttribute('aria-pressed',x===l);
+const u='https://leoippolitos.com/'+(l==='pt'?'pt':'en')+'/';document.getElementById('pf').href=u;document.querySelector('.logo').href=u;if(save)try{localStorage.setItem('lang',l)}catch{}};
+for(const x of['pt','en','es'])document.getElementById('l-'+x).onclick=()=>set(x,1);
+let l=location.hash.slice(1);if(!alt[l])try{l=localStorage.getItem('lang')}catch{}
+if(alt[l]&&l!=='pt')set(l);
+addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(alt[h])set(h,1)});
+}</script>
+</body>
+</html>
